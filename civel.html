@@ -21939,11 +21939,13 @@ const CAM={onnxWasm:BASEV,piperData:BASEV+'piper_phonemize.data',piperWasm:BASEV
 const L=document.getElementById('leitor'),tPlay=document.getElementById('tPlay'),tVoz=document.getElementById('tVoz'),tVel=document.getElementById('tVel'),
  tSt=document.getElementById('tSt'),tSeg=document.getElementById('tSeg'),tInst=document.getElementById('tInst'),tBar=document.getElementById('tBar'),tInstTx=document.getElementById('tInstTx');
 let cfg={voz:'faber',vel:'1',seg:true};try{Object.assign(cfg,JSON.parse(get('-tts')||'{}'))}catch(e){}
-if(!web){tVoz.querySelector('option[value=faber]').disabled=true;cfg.voz='sis'}
+const SITEPG='https://robsonchiavon1984-coder.github.io/resumo-em-tabelas/'+({'civ-all':'civel.html','ce-all':'crimes.html','ae-all':'acoes.html'}[PFX]||'');
+if(!web){tVoz.querySelector('option[value=faber]').textContent='Faber (só no site)';cfg.voz='sis'}
+function avisoSite(){const d=(document.getElementById('seldisc')||{}).value||'';tSt.innerHTML='Fora do site o navegador bloqueia o motor da voz Faber. <a href="'+SITEPG+'?d='+encodeURIComponent(d)+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Abrir esta disciplina no site</a> ou escolha a voz do sistema.'}
 tVoz.value=cfg.voz;tVel.value=cfg.vel;tSeg.checked=cfg.seg;
 function salvaCfg(){cfg.voz=tVoz.value;cfg.vel=tVel.value;cfg.seg=tSeg.checked;put('-tts',JSON.stringify(cfg))}
 tVel.onchange=()=>{salvaCfg();audio.playbackRate=+cfg.vel};tSeg.onchange=salvaCfg;
-tVoz.onchange=()=>{salvaCfg();const i=idx;parar(true);if(fila.length){idx=i;tocar()}};
+tVoz.onchange=()=>{if(!web&&tVoz.value==='faber'){parar(true);avisoSite();return}salvaCfg();const i=idx;parar(true);if(fila.length){idx=i;tocar()}};
 // fila de trechos
 let blocos=[],bi=0,fila=[],idx=0,tocando=false,gen=0;
 function limpo(el){const c=el.cloneNode(true);c.querySelectorAll('sup,button,label.study,.vtag,svg,details.notes,.back').forEach(x=>x.remove());
@@ -21980,9 +21982,10 @@ function worker(){if(W)return W;W=new Worker(BASEV+'sintetizador.js',{type:'modu
   else if(m.tipo==='falaFalhou'){const p=ped.get(m.id);if(p){ped.delete(m.id);p.rej(new Error(m.mensagem))}}
   else if(m.tipo==='progressoModelo'){tBar.style.width=(m.total?100*m.carregado/m.total:0).toFixed(1)+'%';tInstTx.textContent='Instalando a voz Faber… '+(m.carregado/1048576).toFixed(0)+(m.total?' de '+(m.total/1048576).toFixed(0):'')+' MB'}
   else if(m.tipo==='modeloPronto'){wInst=true;tInst.classList.remove('on');tocar()}
-  else if(m.tipo==='erro'){status('Voz Faber: '+m.mensagem+' · usando a voz do sistema');tInst.classList.remove('on');tVoz.value='sis';salvaCfg();tocar()}};
- W.onerror=e=>{status('Não foi possível iniciar a voz Faber; usando a voz do sistema.');tVoz.value='sis';salvaCfg();W=null;tocar()};return W}
-let esperaEstado=null;
+  else if(m.tipo==='erro'){status('Voz Faber: '+m.mensagem+' · usando a voz do sistema');tInst.classList.remove('on');tVoz.value='sis';tocar()}};
+ W.onerror=e=>{status('Não foi possível iniciar a voz Faber; usando a voz do sistema.');tVoz.value='sis';W=null;tocar()};return W}
+let esperaEstado=null,desb=false;const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+document.addEventListener('click',e=>{if(desb||!web||!e.target.closest||!e.target.closest('.lerbtn,#leitor,#pens,#selpop'))return;desb=true;try{audio.src=SIL;const p=audio.play();if(p)p.catch(()=>{})}catch(x){}},true);
 function chave(i){return i+'|'+(fila[i]?fila[i].t:'')}
 function sintetiza(i){if(i<0||i>=fila.length)return Promise.resolve(null);const k=chave(i);if(cache.has(k))return Promise.resolve(cache.get(k));
  return new Promise((res,rej)=>{const id=nid++;ped.set(id,{res,rej,k});worker().postMessage({tipo:'falar',id,texto:fala(fila[i].t),vozId:VOZ,caminhos:CAM})})}
@@ -21999,7 +22002,7 @@ async function tocar(){const g=++gen;maisTrechos();if(idx>=fila.length){fim();re
    maisTrechos();sintetiza(idx+1).catch(()=>{});sintetiza(idx+2).catch(()=>{});
    if(!u){idx++;tocar();return}status((idx+1)+' · '+tr.t.slice(0,140));audio.src=u;audio.playbackRate=+tVel.value;
    audio.onended=()=>{if(g!==gen)return;const k=chave(idx);if(cache.has(k)){URL.revokeObjectURL(cache.get(k));cache.delete(k)}idx++;tocar()};await audio.play()}
-  catch(e){if(g!==gen)return;status('Falha na voz Faber ('+e.message+'); usando a voz do sistema.');tVoz.value='sis';salvaCfg();tocar()}
+  catch(e){if(g!==gen)return;if(e&&e.name==='NotAllowedError'){tocando=false;tPlay.textContent='▶';status('O navegador bloqueou o som. Toque em ▶ para continuar.');return}status('Falha na voz Faber ('+e.message+'); usando a voz do sistema.');tVoz.value='sis';tocar()}
  }else{if(!('speechSynthesis' in window)){status('Este navegador não tem síntese de voz.');return}
   speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(fala(tr.t));u.lang='pt-BR';const v=vozSistema();if(v)u.voice=v;u.rate=+tVel.value;
   u.onend=()=>{if(g!==gen)return;idx++;tocar()};u.onerror=()=>{};speechSynthesis.speak(u)}}
