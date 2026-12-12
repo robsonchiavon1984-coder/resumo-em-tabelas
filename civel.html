@@ -21885,8 +21885,8 @@ const qd=new URLSearchParams(location.search).get('d');disc(qd!==null?qd:(get('-
 if(location.hash){const alvo=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(alvo&&alvo.closest('.dhide'))disc('',false)}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const el=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
  if(el&&(el.classList.contains('dhide')||el.closest('.dhide')))disc('',false)},true);
-const bx=document.getElementById('baixarHtml');if(bx){if(web){bx.href=location.pathname.split('/').pop()||'index.html';}else bx.parentNode.removeChild(bx)}
-const hm=document.getElementById('irHome');if(hm){if(web)hm.href=HOME;else hm.parentNode.removeChild(hm)}
+const one=window.__RT1;const bx=document.getElementById('baixarHtml');if(bx){if(one){bx.textContent='⬇ baixar o arquivo único';bx.href='#';bx.onclick=e=>{e.preventDefault();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([one.src],{type:'text/html'}));a.download=one.nome;document.body.appendChild(a);a.click();a.remove()}}else if(web){bx.href=location.pathname.split('/').pop()||'index.html';}else bx.parentNode.removeChild(bx)}
+const hm=document.getElementById('irHome');if(hm){if(one)hm.href=location.pathname.split('/').pop()||'./';else if(web)hm.href=HOME;else hm.parentNode.removeChild(hm)}
 
 /* ---------- 3. canetas ---------- */
 const UNID='main article[id], main section.chapter[id], main header.capa[id], main section.volume[id]';
