@@ -105,15 +105,6 @@ article.diag .dcap{padding:8px 14px 12px;background:#f7f9fb;border-top:1px solid
 article.diag .dcap ul.cb{margin:0}
 button.zoom{margin-left:auto;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:7px;padding:2px 9px;font:inherit;font-size:12.5px;cursor:pointer}
 @media print{button.zoom{display:none}article.diag svg.mapa{max-width:100%}}
-
-#edbar{position:fixed;right:16px;bottom:64px;z-index:60;display:none;flex-direction:column;gap:6px;background:#0f2238;color:#fff;
- border-radius:12px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:13.5px;max-width:270px}
-body.editing #edbar{display:flex}
-#edbar b{font-weight:normal;color:#ffd27f}
-#edbar button{background:#2f5b8c;color:#fff;border:0;border-radius:7px;padding:5px 9px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
-#edbar button.sec{background:#24405e}#edbar button.warn{background:#7a3f0c}
-#edbar small{color:#b9cde0;line-height:1.35}
-#edcount{color:#9fd3d6}
 #edinfo{display:none;position:sticky;top:0;z-index:16;background:#7a3f0c;color:#fff;border-radius:10px;padding:8px 14px;margin:0 0 14px;font-size:14px}
 body.editing #edinfo{display:block}
 body.editing [data-ek]{outline:1px dashed rgba(181,101,29,.55);outline-offset:-2px;cursor:text}
@@ -127,8 +118,6 @@ tr.added td,tr.added th,article.added{box-shadow:inset 3px 0 0 #2f8f5b}
 article.added .ttl h3{color:#1f6b45;min-height:1.2em}
 article.added .ttl h3:empty::before{content:'Nova tabela (clique para dar título)';opacity:.55}
 tr.added td:empty,tr.added th:empty,article.added td:empty,article.added th:empty{height:1.6em}
-#edbar .grp{display:flex;flex-direction:column;gap:5px;border-top:1px solid #2a4663;padding-top:6px}
-#edconf{color:#ffd27f}
 
 #meusdados{margin:10px 0 6px;padding:9px 10px;border:1px solid #3b5573;border-radius:9px;background:#0f1d2e}
 #meusdados h5{margin:0 0 7px;font-size:13px;font-weight:normal;color:#fff;letter-spacing:.02em}
@@ -188,6 +177,105 @@ body.penon main{cursor:text}
 @media (max-width:980px){#sidetoggle{display:none}#pens{top:auto;bottom:70px;transform:none;right:6px;padding:5px}#leitor{bottom:6px}
 #pens.open .grp{display:grid;grid-template-columns:30px 30px;gap:5px}#pens .grp .lab,#pens .grp .sep{grid-column:1/3;justify-self:center}#totop{right:auto;left:12px}}
 @media print{#sidetoggle,#pens,#selpop,#leitor,.lerbtn{display:none!important}mark.hlx{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* ===== barra de edição no alto (substitui o painel flutuante) ===== */
+#edbar{position:fixed;top:0;left:330px;right:0;z-index:60;display:none;flex-direction:column;background:var(--paper);color:var(--ink);
+ border-bottom:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.10);padding:6px 12px 0 56px;font-size:13px}
+body.editing #edbar{display:flex}
+body.sidecol #edbar{left:0}
+body.editing #sidetoggle{z-index:61}
+body.editing #edinfo{display:none!important}
+body.editing main{padding-top:calc(var(--edh,96px) + 24px)}
+html:has(body.editing){scroll-padding-top:calc(var(--edh,96px) + 20px)}
+.edrow{display:flex;flex-wrap:wrap;align-items:stretch;gap:4px 0}
+.edtag{display:flex;flex-direction:column;justify-content:center;padding:0 12px 0 0;margin-right:4px;border-right:1px solid var(--line);min-width:104px}
+.edtag b{font-weight:normal;color:var(--accent);font-size:15.5px;white-space:nowrap}
+.edtag small{color:var(--muted);font-size:11.5px;white-space:nowrap}
+.edgrp{display:flex;flex-direction:column;align-items:center;padding:0 6px;border-right:1px solid var(--line)}
+.edbtns{display:flex;gap:2px;align-items:center}
+.edcap{font-size:10px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:1px 0 3px}
+#edbar .edrow button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:54px;height:46px;padding:3px 6px;
+ border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:11.5px;cursor:pointer;line-height:1.1;white-space:nowrap}
+#edbar .edrow button .ic{font-style:normal;font-size:17px;line-height:1}
+#edbar .edrow button:hover:not(:disabled){background:var(--hdr);border-color:var(--line)}
+#edbar .edrow button:disabled{opacity:.32;cursor:default}
+#edbar .edrow button.warn .ic{color:#b0501e}
+#edbar #ed-prev,#edbar #ed-next{min-width:30px;width:30px}
+#edbar #ed-prev .ic,#edbar #ed-next .ic{font-size:22px}
+.edconf{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:58px;height:46px}
+.edconf b{font-weight:normal;font-size:14px;color:var(--accent);white-space:nowrap}
+.edconf small{font-size:10.5px;color:var(--muted)}
+#edbar .edrow button.mini{min-width:32px;width:32px}
+#edbar .edrow button.mini .ic{font-size:18px}
+.edrod{display:flex;align-items:center;gap:8px;margin-top:3px;padding:4px 0 5px;border-top:1px solid var(--line)}
+#ed-ctx{flex:1;min-width:0;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.edrod button{flex:0 0 auto;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer}
+.edrod button:hover{background:var(--hdr)}
+.edrod button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.edrod button.pri:hover{background:#2f5b8c}
+#ed-ctx.aviso{color:#9a5513}#ed-ctx.ok{color:#1f7a4d}#ed-ctx.erro{color:#b3261e}
+[data-theme=dark] #ed-ctx.aviso{color:#f2b56b}[data-theme=dark] #ed-ctx.ok{color:#7fd1a0}
+@media (max-width:980px){#edbar{left:0;top:54px;padding-left:10px}body.editing main{padding-top:calc(var(--edh,96px) + 70px)}
+ .edrow{flex-wrap:nowrap;overflow-x:auto}.edtag{min-width:84px}#edbar .edrow button{min-width:46px}
+ #ed-ctx{white-space:normal;font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
+/* janelinhas da barra */
+.edpop{position:fixed;z-index:70;display:none;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:12px;font-size:14px}
+.edpop.on{display:block}
+#pop-link{width:min(360px,92vw)}
+#pop-link label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:9px}
+#pop-link input{display:block;width:100%;margin-top:3px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink)}
+.edpopbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.edpop button.pri,#impdlg button.pri{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:7px 16px;font:inherit;cursor:pointer}
+.edpop button.sec,#impdlg button.sec{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+.edpoptit{font-size:13px;margin-bottom:8px;color:var(--muted)}
+#tb-grade{display:grid;grid-template-columns:repeat(8,22px);gap:3px}
+#tb-grade button{width:22px;height:22px;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:0;cursor:pointer}
+#tb-grade button.on{background:#a9cbe9;border-color:#2f5b8c}
+#tb-tam{display:block;margin-top:8px;font-size:12.5px;color:var(--ink)}
+#pop-arq{padding:6px;min-width:290px}
+#pop-arq button{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:7px;padding:8px 10px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+#pop-arq button:hover{background:var(--hdr)}#pop-arq button.warn{color:#b0501e}
+#pop-arq hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+/* linhas e tabelas excluídas: riscadas durante a edição, fora de vista no resto */
+body:not(.editing) .rmv{display:none!important}
+body.editing tr.rmv>*{text-decoration:line-through;opacity:.45}
+body.editing article.rmv{opacity:.5}body.editing article.rmv .ttl h3{text-decoration:line-through}
+
+/* ===== impressão: com ou sem notas de rodapé ===== */
+#impdlg{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(10,20,30,.38)}
+#impdlg.on{display:flex}
+#impdlg .box{background:var(--paper);color:var(--ink);border-radius:14px;padding:18px 20px 16px;width:min(440px,92vw);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+#impdlg h3{margin:0 0 12px;font-weight:normal;color:var(--navy);font-size:20px}
+[data-theme=dark] #impdlg h3{color:#9cc3e6}
+#impdlg label{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer}
+#impdlg label:has(input:checked){border-color:#2f5b8c;background:var(--hdr)}
+#impdlg label input{margin-top:4px}
+#impdlg small{color:var(--muted);display:block;font-size:12.5px}
+#impdlg p{font-size:12.5px;color:var(--muted);margin:6px 0 12px;text-align:justify}
+@media print{#edbar,.edpop,#impdlg{display:none!important}
+ .rmv{display:none!important}
+ body.imp-sem-notas details.notes,body.imp-sem-notas sup.fnref{display:none!important}}
+
+/* ===== barra de leitura em voz: só reprodução e velocidade ===== */
+#leitor{gap:4px;padding:5px 8px;border-radius:999px;font-size:13px;bottom:14px;max-width:96vw}
+#leitor>button{width:34px;height:34px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1}
+#leitor>button.play{width:40px;height:40px;background:#2f5b8c;font-size:16px}
+#leitor>button.prep{animation:rtPulsa 1s ease-in-out infinite}
+@keyframes rtPulsa{50%{opacity:.45}}
+#leitor select#tVel{border-radius:999px;padding:5px 8px;margin:0 2px 0 4px;font-size:13px;cursor:pointer}
+#leitor .st{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);display:none;flex-basis:auto;background:#0f2238;color:#fff;
+ border-radius:10px;padding:6px 12px;font-size:12.5px;white-space:normal;width:max-content;max-width:min(420px,90vw);box-shadow:0 6px 18px rgba(0,0,0,.25);text-align:center}
+#leitor .st.on{display:block}
+#leitor:has(.inst.on){border-radius:14px;max-width:min(560px,96vw);padding:8px 12px}
+#leitor .inst button{width:auto;height:auto;border-radius:8px;padding:5px 10px}
+@media (max-width:980px){#leitor{bottom:8px}}
+/* voz e acompanhamento, que saíram da barra, ficam no índice */
+.vozcfg{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:2px 0 8px;font-size:13px;color:var(--sidefg)}
+.vozcfg select{width:auto!important;margin:0 0 0 4px!important;padding:4px 6px!important;font-size:13px!important}
+.vozcfg label{display:flex;align-items:center;gap:4px}
+/* ferramentas do índice em duas colunas, cada rótulo numa linha só */
+#side .tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#side .tools button{white-space:nowrap;padding:7px 6px}
 </style></head>
 <body><script>(function(){try{var L=localStorage;if(L.getItem('civ-all-migr-ae'))return;
 var mv=function(k){return k.replace(/^v(\d+)-/,function(x,n){return 'v'+(77+ +n)+'-'}).replace(/^vol(\d+)$/,function(x,n){return 'vol'+(77+ +n)})};
@@ -197,7 +285,7 @@ for(var k in a){b[mv(k)]=a[k];n++}if(n)L.setItem('civ-all-'+t,JSON.stringify(b))
 <nav id="side"><h4>Cível em Espécie<br>material e processual</h4>
 <input id="q" type="search" placeholder="Buscar no texto (ex.: IDPJ, art. 1.030)">
 <div class="site"><a id="irHome" href="index.html">⌂ todas as apostilas</a><a id="baixarHtml" href="#" download>⬇ baixar este HTML</a></div><select id="seldisc" title="Disciplina"></select><select id="sellei"><option value="">Consultar por lei (todas as tabelas)</option><option value="cf">CF/1988 · Constituição da República</option><option value="lsa">Lei 6.404/1976 · Lei das Sociedades por Ações</option><option value="cdc">Lei 8.078/1990 · Código de Defesa do Consumidor</option><option value="l8245">Lei 8.245/1991 · Lei de Locações</option><option value="cc">Lei 10.406/2002 · Código Civil</option><option value="l11101">Lei 11.101/2005 · Recuperação Judicial e Falência</option><option value="lc123">Lei Complementar 123/2006 · Estatuto da Microempresa e da EPP</option><option value="cpc">Lei 13.105/2015 · Código de Processo Civil</option><option value="l13874">Lei 13.874/2019 · Declaração de Direitos de Liberdade Econômica</option><option value="l4886">Lei 4.886/1965 · Representação Comercial</option><option value="lug">Decreto 57.663/1966 · Lei Uniforme de Genebra</option><option value="l5474">Lei 5.474/1968 · Lei das Duplicatas</option><option value="dl911">Decreto-Lei 911/1969 · Alienação Fiduciária</option><option value="l6099">Lei 6.099/1974 · Arrendamento Mercantil</option><option value="l7357">Lei 7.357/1985 · Lei do Cheque</option><option value="l8929">Lei 8.929/1994 · Cédula de Produto Rural</option><option value="l9492">Lei 9.492/1997 · Lei de Protesto</option><option value="l9514">Lei 9.514/1997 · Alienação Fiduciária de Imóveis</option><option value="l10931">Lei 10.931/2004 · Cédula de Crédito Bancário</option><option value="l13775">Lei 13.775/2018 · Duplicata Escritural</option><option value="l13966">Lei 13.966/2019 · Franquia Empresarial</option><option value="l6385">Lei 6.385/1976 · Mercado de Valores Mobiliários (CVM)</option><option value="l9279">Lei 9.279/1996 · Lei de Propriedade Industrial</option><option value="l9307">Lei 9.307/1996 · Lei de Arbitragem</option><option value="l12529">Lei 12.529/2011 · Defesa da Concorrência</option><option value="l4591">Lei 4.591/1964 · Condomínio e Incorporações Imobiliárias</option><option value="l7347">Lei 7.347/1985 · Lei da Ação Civil Pública</option><option value="l7565">Lei 7.565/1986 · Código Brasileiro de Aeronáutica</option><option value="l8987">Lei 8.987/1995 · Concessões e Permissões de Serviços Públicos</option><option value="l9656">Lei 9.656/1998 · Planos e Seguros Privados de Assistência à Saúde</option><option value="d5910">Decreto 5.910/2006 · Convenção de Montreal</option><option value="eca">Lei 8.069/1990 · Estatuto da Criança e do Adolescente</option><option value="d3413">Decreto 3.413/2000 · Convenção de Haia sobre Sequestro Internacional de Crianças</option><option value="l12318">Lei 12.318/2010 · Alienação Parental</option><option value="l12594">Lei 12.594/2012 · Sistema Nacional de Atendimento Socioeducativo (Sinase)</option><option value="l13257">Lei 13.257/2016 · Marco Legal da Primeira Infância</option><option value="l13431">Lei 13.431/2017 · Escuta Especializada e Depoimento Especial</option><option value="l14344">Lei 14.344/2022 · Lei Henry Borel</option><option value="l15211">Lei 15.211/2025 · Estatuto Digital da Criança e do Adolescente</option><option value="lindb">Decreto-Lei 4.657/1942 · Lei de Introdução às Normas do Direito Brasileiro</option><option value="l6015">Lei 6.015/1973 · Lei de Registros Públicos</option><option value="l8009">Lei 8.009/1990 · Bem de Família</option><option value="l13146">Lei 13.146/2015 · Estatuto da Pessoa com Deficiência</option><option value="l14010">Lei 14.010/2020 · Regime Jurídico Emergencial e Transitório (RJET)</option><option value="l14905">Lei 14.905/2024 · Juros Legais e Atualização Monetária</option><option value="l15040">Lei 15.040/2024 · Lei do Contrato de Seguro</option><option value="l5478">Lei 5.478/1968 · Lei de Alimentos</option><option value="l8560">Lei 8.560/1992 · Investigação de Paternidade</option><option value="l8935">Lei 8.935/1994 · Serviços Notariais e de Registro (Lei dos Cartórios)</option><option value="l14382">Lei 14.382/2022 · Sistema Eletrônico dos Registros Públicos (Serp)</option><option value="l6766">Lei 6.766/1979 · Parcelamento do Solo Urbano</option><option value="l13465">Lei 13.465/2017 · Regularização Fundiária Rural e Urbana (Reurb)</option><option value="l4380">Lei 4.380/1964 · Sistema Financeiro da Habitação</option><option value="mp2220">Medida Provisória 2.220/2001 · Concessão de Uso Especial para Fins de Moradia</option><option value="dl271">Decreto-Lei 271/1967 · Loteamento Urbano e Concessão de Direito Real de Uso</option><option value="l4504">Lei 4.504/1964 · Estatuto da Terra</option><option value="d59566">Decreto 59.566/1966 · Regulamento dos Contratos Agrários</option><option value="l10741">Lei 10.741/2003 · Estatuto da Pessoa Idosa</option><option value="l13709">Lei 13.709/2018 · Lei Geral de Proteção de Dados Pessoais (LGPD)</option><option value="l12965">Lei 12.965/2014 · Marco Civil da Internet</option><option value="l9610">Lei 9.610/1998 · Lei de Direitos Autorais</option><option value="d9176">Decreto 9.176/2017 · Convenção de Haia sobre Cobrança Internacional de Alimentos</option><option value="d20910">Decreto 20.910/1932 · Prescrição Quinquenal contra a Fazenda Pública</option><option value="l4717">Lei 4.717/1965 · Lei da Ação Popular</option><option value="dl200">Decreto-Lei 200/1967 · Organização da Administração Federal</option><option value="l8437">Lei 8.437/1992 · Medidas Cautelares contra o Poder Público</option><option value="l9494">Lei 9.494/1997 · Tutela Antecipada contra a Fazenda Pública</option><option value="l9637">Lei 9.637/1998 · Organizações Sociais</option><option value="l9784">Lei 9.784/1999 · Processo Administrativo Federal</option><option value="l9790">Lei 9.790/1999 · Organizações da Sociedade Civil de Interesse Público (OSCIP)</option><option value="l9873">Lei 9.873/1999 · Prescrição da Ação Punitiva da Administração Federal</option><option value="l9986">Lei 9.986/2000 · Gestão de Recursos Humanos das Agências Reguladoras</option><option value="l11107">Lei 11.107/2005 · Consórcios Públicos</option><option value="l12016">Lei 12.016/2009 · Mandado de Segurança</option><option value="l12153">Lei 12.153/2009 · Juizados Especiais da Fazenda Pública</option><option value="l13019">Lei 13.019/2014 · Marco Regulatório das Organizações da Sociedade Civil (MROSC)</option><option value="l13303">Lei 13.303/2016 · Estatuto das Empresas Estatais</option><option value="l13848">Lei 13.848/2019 · Agências Reguladoras</option><option value="l14210">Lei 14.210/2021 · Decisão Coordenada</option><option value="l8112">Lei 8.112/1990 · Regime Jurídico dos Servidores Públicos Civis da União</option><option value="l8745">Lei 8.745/1993 · Contratação Temporária de Excepcional Interesse Público</option><option value="ec103">Emenda Constitucional 103/2019 · Reforma da Previdência</option><option value="l14133">Lei 14.133/2021 · Licitações e Contratos Administrativos</option><option value="l11079">Lei 11.079/2004 · Parcerias Público-Privadas</option><option value="l11445">Lei 11.445/2007 · Diretrizes Nacionais para o Saneamento Básico</option><option value="l13460">Lei 13.460/2017 · Direitos dos Usuários de Serviços Públicos</option><option value="dl25">Decreto-Lei 25/1937 · Proteção do Patrimônio Histórico e Artístico (Tombamento)</option><option value="dl3365">Decreto-Lei 3.365/1941 · Desapropriação por Utilidade Pública</option><option value="dl9760">Decreto-Lei 9.760/1946 · Bens Imóveis da União</option><option value="l4132">Lei 4.132/1962 · Desapropriação por Interesse Social</option><option value="l8257">Lei 8.257/1991 · Expropriação de Glebas com Culturas Ilegais</option><option value="l8629">Lei 8.629/1993 · Reforma Agrária</option><option value="lc76">Lei Complementar 76/1993 · Rito da Desapropriação para Reforma Agrária</option><option value="l9636">Lei 9.636/1998 · Bens Imóveis da União: Regularização e Alienação</option><option value="l10257">Lei 10.257/2001 · Estatuto da Cidade</option><option value="l8429">Lei 8.429/1992 · Improbidade Administrativa</option><option value="l8443">Lei 8.443/1992 · Lei Orgânica do TCU</option><option value="l12846">Lei 12.846/2013 · Lei Anticorrupção</option><option value="l12527">Lei 12.527/2011 · Lei de Acesso à Informação (LAI)</option><option value="lc101">Lei Complementar 101/2000 · Lei de Responsabilidade Fiscal</option><option value="l8080">Lei 8.080/1990 · Lei Orgânica da Saúde</option><option value="lc141">Lei Complementar 141/2012 · Aplicações Mínimas em Saúde</option><option value="l12608">Lei 12.608/2012 · Política Nacional de Proteção e Defesa Civil</option><option value="l14981">Lei 14.981/2024 · Contratações em Calamidade Pública</option><option value="l13300">Lei 13.300/2016 · Mandado de Injunção</option><option value="l9507">Lei 9.507/1997 · Habeas Data</option><option value="l6938">Lei 6.938/1981 · Política Nacional do Meio Ambiente</option><option value="l9605">Lei 9.605/1998 · Crimes e Infrações Administrativas Ambientais</option><option value="d6514">Decreto 6.514/2008 · Infrações e Processo Administrativo Ambiental</option><option value="lc140">Lei Complementar 140/2011 · Cooperação Federativa Ambiental</option><option value="l5172">Lei 5.172/1966 · Código Tributário Nacional</option><option value="l6830">Lei 6.830/1980 · Lei de Execução Fiscal</option><option value="lc214">LC 214/2025 · IBS, CBS e Imposto Seletivo</option><option value="lc225">LC 225/2026 · Código de Defesa do Contribuinte</option><option value="lc227">LC 227/2026 · Comitê Gestor do IBS e normas gerais do ITCMD</option><option value="lc224">LC 224/2025 · Redução de benefícios tributários federais</option><option value="dl195">Decreto-Lei 195/1967 · Contribuição de melhoria</option><option value="l12514">Lei 12.514/2011 · Anuidades dos conselhos profissionais</option><option value="lc87">LC 87/1996 · Lei Kandir (ICMS)</option><option value="lc116">LC 116/2003 · ISS</option><option value="lc105">LC 105/2001 · Sigilo bancário</option><option value="d70235">Decreto 70.235/1972 · Processo administrativo fiscal federal</option><option value="l8397">Lei 8.397/1992 · Medida cautelar fiscal</option><option value="l13988">Lei 13.988/2020 · Transação tributária</option><option value="l9430">Lei 9.430/1996 · Legislação tributária federal</option><option value="l9250">Lei 9.250/1995 · Imposto de renda da pessoa física</option><option value="l7713">Lei 7.713/1988 · Imposto de renda da pessoa física</option><option value="l15270">Lei 15.270/2025 · Reforma do IRPF e tributação mínima</option><option value="l9393">Lei 9.393/1996 · ITR</option><option value="l4502">Lei 4.502/1964 · IPI</option><option value="dl37">Decreto-Lei 37/1966 · Imposto de importação</option><option value="l10637">Lei 10.637/2002 · PIS não cumulativo</option><option value="l10833">Lei 10.833/2003 · COFINS não cumulativa</option><option value="l10865">Lei 10.865/2004 · PIS e COFINS na importação</option><option value="l8212">Lei 8.212/1991 · Custeio da seguridade social</option><option value="lc190">LC 190/2022 · DIFAL do ICMS</option><option value="lc194">LC 194/2022 · Essencialidade no ICMS</option><option value="l14689">Lei 14.689/2023 · Voto de qualidade no CARF</option><option value="l9249">Lei 9.249/1995 · IRPJ, CSLL, dividendos e JCP</option><option value="l8981">Lei 8.981/1995 · Imposto de renda e ganho de capital</option><option value="l9718">Lei 9.718/1998 · Lucro presumido e legislação tributária federal</option><option value="dl1578">Decreto-Lei 1.578/1977 · Imposto de exportação</option><option value="l8894">Lei 8.894/1994 · IOF</option><option value="l7689">Lei 7.689/1988 · CSLL</option><option value="l12546">Lei 12.546/2011 · CPRB (desoneração da folha)</option><option value="lc24">LC 24/1975 · Convênios de ICMS</option><option value="lc160">LC 160/2017 · Convalidação de benefícios de ICMS</option><option value="lc192">LC 192/2022 · ICMS monofásico sobre combustíveis</option><option value="lc204">LC 204/2023 · ICMS nas transferências entre estabelecimentos</option><option value="l15190">Lei 15.190/2025 · Lei Geral do Licenciamento Ambiental</option><option value="l15300">Lei 15.300/2025 · Licença Ambiental Especial</option><option value="l6803">Lei 6.803/1980 · Zoneamento Industrial</option><option value="l9795">Lei 9.795/1999 · Política Nacional de Educação Ambiental</option><option value="l10650">Lei 10.650/2003 · Acesso à Informação Ambiental</option><option value="l15512">Lei 15.512/2026 · Direito da Criança e do Adolescente à Natureza</option><option value="l12651">Lei 12.651/2012 · Código Florestal</option><option value="l11428">Lei 11.428/2006 · Mata Atlântica</option><option value="l11284">Lei 11.284/2006 · Florestas Públicas</option><option value="l14944">Lei 14.944/2024 · Manejo Integrado do Fogo</option><option value="l9985">Lei 9.985/2000 · SNUC</option><option value="d4340">Decreto 4.340/2002 · Regulamento do SNUC</option><option value="l7661">Lei 7.661/1988 · Gerenciamento Costeiro</option><option value="d5300">Decreto 5.300/2004 · Zona Costeira</option><option value="l5197">Lei 5.197/1967 · Proteção à Fauna</option><option value="l11959">Lei 11.959/2009 · Pesca e Aquicultura</option><option value="l11794">Lei 11.794/2008 · Lei Arouca</option><option value="l13123">Lei 13.123/2015 · Patrimônio Genético e Biodiversidade</option><option value="l11105">Lei 11.105/2005 · Biossegurança</option><option value="l9433">Lei 9.433/1997 · Política Nacional de Recursos Hídricos</option><option value="l9984">Lei 9.984/2000 · ANA</option><option value="dl227">Decreto-Lei 227/1967 · Código de Mineração</option><option value="l7805">Lei 7.805/1989 · Lavra Garimpeira</option><option value="l12334">Lei 12.334/2010 · Segurança de Barragens</option><option value="l12305">Lei 12.305/2010 · Política Nacional de Resíduos Sólidos</option><option value="l9966">Lei 9.966/2000 · Poluição por Óleo</option><option value="l14785">Lei 14.785/2023 · Agrotóxicos</option><option value="l14850">Lei 14.850/2024 · Política Nacional de Qualidade do Ar</option><option value="l12187">Lei 12.187/2009 · Política Nacional sobre Mudança do Clima</option><option value="l12114">Lei 12.114/2009 · Fundo Clima</option><option value="l14904">Lei 14.904/2024 · Planos de Adaptação Climática</option><option value="l15042">Lei 15.042/2024 · Mercado Regulado de Carbono (SBCE)</option><option value="l14119">Lei 14.119/2021 · Pagamento por Serviços Ambientais</option><option value="l13089">Lei 13.089/2015 · Estatuto da Metrópole</option><option value="l3924">Lei 3.924/1961 · Monumentos Arqueológicos</option><option value="d4887">Decreto 4.887/2003 · Terras Quilombolas</option><option value="l14701">Lei 14.701/2023 · Terras Indígenas</option><option value="dl58">Decreto-Lei 58/1937 · Loteamento e Venda de Terrenos a Prestações</option><option value="l4737">Lei 4.737/1965 · Código Eleitoral</option><option value="l6001">Lei 6.001/1973 · Estatuto do Índio</option><option value="l6858">Lei 6.858/1980 · Levantamento de Valores sem Inventário</option><option value="cf_ae">Constituição Federal de 1988 · Constituição da República</option><option value="l7998">Lei 7.998/1990 · Seguro-Desemprego</option><option value="l8036">Lei 8.036/1990 · Fundo de Garantia do Tempo de Serviço</option><option value="lc64">Lei Complementar 64/1990 · Lei das Inelegibilidades</option><option value="l8213">Lei 8.213/1991 · Planos de Benefícios da Previdência Social</option><option value="l8742">Lei 8.742/1993 · Lei Orgânica da Assistência Social (LOAS)</option><option value="l9096">Lei 9.096/1995 · Lei dos Partidos Políticos</option><option value="l9504">Lei 9.504/1997 · Lei das Eleições</option><option value="l9868">Lei 9.868/1999 · ADI, ADC e ADO</option><option value="l9882">Lei 9.882/1999 · Arguição de Descumprimento de Preceito Fundamental</option><option value="lc109">Lei Complementar 109/2001 · Regime de Previdência Complementar</option><option value="l10259">Lei 10.259/2001 · Juizados Especiais Federais</option><option value="l11340">Lei 11.340/2006 · Lei Maria da Penha</option><option value="l11441">Lei 11.441/2007 · Inventário, Partilha, Separação e Divórcio Extrajudiciais</option><option value="l11804">Lei 11.804/2008 · Alimentos Gravídicos</option><option value="l12112">Lei 12.112/2009 · Alteração da Lei do Inquilinato</option><option value="lc135">Lei Complementar 135/2010 · Lei da Ficha Limpa</option><option value="ec66">Emenda Constitucional 66/2010 · Divórcio Direto</option><option value="l12562">Lei 12.562/2011 · Representação Interventiva</option><option value="l13058">Lei 13.058/2014 · Guarda Compartilhada</option><option value="l13097">Lei 13.097/2015 · Concentração dos Atos na Matrícula</option><option value="l13509">Lei 13.509/2017 · Adoção e Destituição do Poder Familiar</option><option value="l14112">Lei 14.112/2020 · Reforma da Lei de Recuperação e Falência</option><option value="l14181">Lei 14.181/2021 · Superendividamento</option><option value="l14230">Lei 14.230/2021 · Reforma da Lei de Improbidade</option><option value="l14331">Lei 14.331/2022 · Perícia nas Ações de Benefício por Incapacidade</option><option value="l14340">Lei 14.340/2022 · Reforma da Lei de Alienação Parental</option><option value="ec125">Emenda Constitucional 125/2022 · Relevância da Questão Federal no Recurso Especial</option><option value="l14454">Lei 14.454/2022 · Cobertura Fora do Rol da ANS</option><option value="l14470">Lei 14.470/2022 · Reparação de Danos Concorrenciais</option><option value="l14711">Lei 14.711/2023 · Marco Legal das Garantias</option><option value="lc219">Lei Complementar 219/2025 · Alteração dos Prazos de Inelegibilidade</option><option value="l15240">Lei 15.240/2025 · Abandono Afetivo como Ilícito Civil</option><option value="l15484">Lei 15.484/2026 · Regulamentação da Relevância no Recurso Especial</option><option value="lc236">Lei Complementar 236/2026 · Solução de Controvérsias e Processo Administrativo Tributário</option></select>
-<div class="tools"><button id="theme">claro / escuro</button><button id="notes">abrir / fechar notas</button><button id="edit" title="Corrigir o texto diretamente na página">✎ editar</button></div>
+<div class="tools"><button id="theme">claro / escuro</button><button id="notes">abrir / fechar notas</button><button id="edit" title="Corrigir o texto diretamente na página">✎ editar</button><button id="imprimir" title="Imprimir, com ou sem as notas de rodapé">🖨 imprimir</button></div><div class="vozcfg"><label>🔊 Voz da leitura <select id="tVoz" title="Voz da leitura em voz alta"><option value="faber">Faber</option><option value="sis">Voz do sistema</option></select></label><label><input type="checkbox" id="tSeg" checked> acompanhar a leitura</label></div>
 <div id="meusdados"><h5>Meus dados (cópia de segurança)</h5>
 <div class="row"><button id="bk-down" title="Baixa um arquivo .json com o progresso de estudo, as correções e as preferências">⬇ baixar meus dados</button>
 <button id="bk-up" title="Carrega um arquivo .json baixado antes">⬆ carregar meus dados</button></div>
@@ -21057,26 +21145,58 @@ document.querySelectorAll('#side a').forEach(a=>a.addEventListener('click',()=>d
 document.getElementById('totop').onclick=()=>window.scrollTo({top:0});
 </script>
 
-<div id="edbar">
- <b>✎ Modo de edição</b>
- <small>Clique em qualquer título, célula ou nota e corrija. As correções ficam salvas neste navegador. <span id="edcount"></span></small>
- <button id="ed-done">concluir edição</button>
- <div class="grp"><small>Estrutura e vínculos (clique antes no campo de referência):</small>
- <button id="ed-link" title="Selecione o trecho e informe o endereço">🔗 vincular link ao trecho selecionado</button>
- <button id="ed-unlink" class="sec">remover link do trecho selecionado</button>
- <button id="ed-row" title="Insere uma linha em branco abaixo da linha do campo selecionado">➕ inserir linha abaixo</button>
- <button id="ed-tab" title="Insere uma tabela nova depois da tabela do campo selecionado">▦ inserir tabela depois desta</button>
- <button id="ed-del" class="warn">✕ remover linha ou tabela inserida</button>
- <button id="ed-next" class="sec" title="Vai ao próximo trecho marcado para conferir">➜ próximo item a conferir</button>
- <small id="edconf"></small></div>
- <button id="ed-undo" class="sec">desfazer correção do campo selecionado</button>
- <button id="ed-html">baixar HTML corrigido</button>
- <button id="ed-txt" class="sec">baixar lista de correções (.txt)</button>
- <button id="ed-json" class="sec">exportar backup das correções (.json)</button>
- <button id="ed-imp" class="sec">importar backup (.json)</button>
- <button id="ed-mark" class="sec">mostrar / ocultar marcas de correção</button>
- <button id="ed-reset" class="warn">descartar todas as correções</button>
+<div id="edbar" role="toolbar" aria-label="Edição do conteúdo">
+ <div class="edrow">
+  <div class="edtag"><b>✎ Edição</b><small id="edcount"></small></div>
+  <div class="edgrp"><div class="edbtns">
+   <button id="ed-it" class="mini" data-q="campo" title="Itálico no trecho selecionado (Ctrl+I)"><i class="ic" style="font-style:italic;font-family:Georgia,serif">I</i></button>
+   <button id="ed-un" class="mini" data-q="campo" title="Sublinhado no trecho selecionado (Ctrl+U)"><i class="ic" style="text-decoration:underline">U</i></button>
+   <button id="ed-clr" class="mini" data-q="campo" title="Limpar a formatação do trecho selecionado"><i class="ic">T̸</i></button>
+   <button id="ed-undo" data-q="campo" title="Volta o campo selecionado ao texto original"><i class="ic">↺</i><span>Original</span></button>
+  </div><small class="edcap">Texto</small></div>
+  <div class="edgrp"><div class="edbtns">
+   <button id="ed-link" data-q="campo" title="Transforma o trecho selecionado em link"><i class="ic">🔗</i><span>Inserir</span></button>
+   <button id="ed-unlink" data-q="campo" title="Remove o link do trecho selecionado"><i class="ic">⛓</i><span>Remover</span></button>
+  </div><small class="edcap">Link</small></div>
+  <div class="edgrp"><div class="edbtns">
+   <button id="ed-rowup" data-q="linha" title="Insere uma linha em branco acima da linha selecionada"><i class="ic">⤒</i><span>Acima</span></button>
+   <button id="ed-row" data-q="linha" title="Insere uma linha em branco abaixo da linha selecionada"><i class="ic">⤓</i><span>Abaixo</span></button>
+   <button id="ed-del" data-q="linha" class="warn" title="Exclui a linha selecionada (a do texto original pode ser restaurada depois)"><i class="ic">⌫</i><span>Excluir</span></button>
+  </div><small class="edcap">Linha</small></div>
+  <div class="edgrp"><div class="edbtns">
+   <button id="ed-tab" data-q="tab" title="Insere uma tabela nova depois da tabela selecionada"><i class="ic">▦</i><span>Nova</span></button>
+   <button id="ed-deltab" data-q="tab" class="warn" title="Exclui a tabela selecionada (a do texto original pode ser restaurada depois)"><i class="ic">⊠</i><span>Excluir</span></button>
+  </div><small class="edcap">Tabela</small></div>
+  <div class="edgrp"><div class="edbtns">
+   <button id="ed-prev" title="Item anterior marcado para conferir"><i class="ic">‹</i></button>
+   <span class="edconf" title="Trechos marcados para conferir"><b id="edconf"></b><small>a conferir</small></span>
+   <button id="ed-next" title="Próximo item marcado para conferir"><i class="ic">›</i></button>
+  </div><small class="edcap">Conferir</small></div>
+  </div>
+ <div class="edrod"><div id="ed-ctx" class="ctx"></div>
+  <button id="ed-menu" title="Baixar, importar e descartar correções">☰ Arquivo</button>
+  <button id="ed-done" class="pri" title="Sai do modo de edição">✓ Concluir</button></div>
  <input type="file" id="ed-file" accept=".json,application/json" hidden>
+</div>
+<div id="pop-link" class="edpop">
+ <label>Endereço do link<input id="lk-url" type="url" placeholder="https://www.planalto.gov.br/…"></label>
+ <label id="lk-txtrow">Texto do link<input id="lk-txt" type="text" placeholder="o próprio endereço, se ficar em branco"></label>
+ <div class="edpopbtns"><button id="lk-no" class="sec">Cancelar</button><button id="lk-ok" class="pri">Aplicar</button></div>
+</div>
+<div id="pop-tab" class="edpop">
+ <div class="edpoptit">Tamanho da tabela nova</div>
+ <div id="tb-grade"></div>
+ <small id="tb-tam"></small>
+</div>
+<div id="pop-arq" class="edpop menu">
+ <button id="ed-html">⬇ Baixar HTML corrigido</button>
+ <button id="ed-txt">⬇ Baixar lista de correções (.txt)</button>
+ <button id="ed-json">⬇ Exportar backup das correções (.json)</button>
+ <button id="ed-imp">⬆ Importar backup das correções (.json)</button>
+ <hr>
+ <button id="ed-mark">Mostrar / ocultar as marcas de correção</button>
+ <hr>
+ <button id="ed-reset" class="warn">Descartar todas as correções…</button>
 </div>
 <script>
 (function(){
@@ -21089,98 +21209,46 @@ const ORIG={}, LABEL={};
 let els=[...document.querySelectorAll(SEL)];
 const cnt={};
 els.forEach(el=>{const host=el.closest('[id]');const hid=host?host.id:'x';cnt[hid]=(cnt[hid]||0)+1;const k=hid+':'+cnt[hid];
- el.dataset.ek=k;ORIG[k]=el.innerHTML;
- const art=el.closest('article');const t=art?art.querySelector('.ttl h3'):null;
+ el.dataset.ek=k;ORIG[k]=el.innerHTML;LABEL[k]=rotulo(el,host);});
+function rotulo(el,host){const art=el.closest('article');const t=art?art.querySelector('.ttl h3'):null;
  const row=el.closest('tr');const lbl=row&&row.cells[0]&&row.cells[0]!==el?row.cells[0].textContent.trim():'';
- LABEL[k]=(t?t.textContent.trim():(host?host.textContent.trim().slice(0,90):''))+(lbl?' › '+lbl:'');});
+ host=host||el.closest('[id]');return (t?t.textContent.trim():(host?host.textContent.trim().slice(0,90):''))+(lbl?' › '+lbl.slice(0,60):'');}
 function clean(el){const c=el.cloneNode(true);c.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));c.normalize();return c.innerHTML;}
 function syncNote(el){if(!el.matches('.notes li')||typeof FN==='undefined')return;const m=(el.id||'').match(/^fn(\d+)-(\d+)$/);if(!m)return;
  const c=el.cloneNode(true);c.querySelectorAll('a.back').forEach(a=>a.remove());try{FN[m[1]][+m[2]-1]=c.innerHTML.trim()}catch(e){}}
 function apply(){let n=0;els.forEach(el=>{const k=el.dataset.ek;if(k in EDITS){el.innerHTML=EDITS[k];el.classList.add('edited');syncNote(el);n++}});return n}
-function count(){const n=Object.keys(EDITS).length;const s=document.getElementById('edcount');if(s)s.textContent=n?(n+(n===1?' campo corrigido.':' campos corrigidos.')):'Nenhuma correção ainda.';}
+const $=id=>document.getElementById(id);
+const editando=()=>document.body.classList.contains('editing');
+
+/* ---------- aviso curto na linha de contexto (no lugar dos alertas) ---------- */
+let avisoT;function aviso(t,tipo){const c=$('ed-ctx');if(!c)return;c.textContent=t;c.className='ctx '+(tipo||'aviso');clearTimeout(avisoT);avisoT=setTimeout(ctx,4500);}
+
+/* ---------- linhas e tabelas inseridas / excluídas ---------- */
+const AK=SK+'-adds', HK=SK+'-hide';let ADDS=[],HIDE=[];
+try{ADDS=JSON.parse(ld(AK)||'[]')}catch(e){ADDS=[]}
+try{HIDE=JSON.parse(ld(HK)||'[]')}catch(e){HIDE=[]}
+function saveAdds(){if(!st(AK,JSON.stringify(ADDS)))aviso('Não foi possível salvar no navegador. Use “Arquivo › Baixar HTML corrigido”.','erro');}
+function saveHide(){if(!st(HK,JSON.stringify(HIDE)))aviso('Não foi possível salvar no navegador. Use “Arquivo › Baixar HTML corrigido”.','erro');}
+function count(){const n=Object.keys(EDITS).length+ADDS.length+HIDE.length;const s=$('edcount');if(s)s.textContent=n?(n+(n===1?' alteração salva':' alterações salvas')):'nenhuma alteração';}
 const miss=Object.keys(EDITS).filter(k=>!(k in ORIG));
-apply();count();
+apply();
 let tmr;
 function save(el){const k=el.dataset.ek;const h=clean(el);if(h===ORIG[k]){delete EDITS[k];el.classList.remove('edited')}else{EDITS[k]=h;el.classList.add('edited')}
- syncNote(el);if(!st(SK,JSON.stringify(EDITS)))alert('Não foi possível salvar no navegador (armazenamento indisponível). Use "baixar HTML corrigido" para não perder as correções.');count();}
-document.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('[data-ek]');if(!el||!document.body.classList.contains('editing'))return;clearTimeout(tmr);tmr=setTimeout(()=>save(el),400);});
-document.addEventListener('focusout',e=>{const el=e.target.closest&&e.target.closest('[data-ek]');if(el&&document.body.classList.contains('editing'))save(el);});
-document.addEventListener('paste',e=>{const el=e.target.closest&&e.target.closest('[data-ek]');if(!el||!document.body.classList.contains('editing'))return;
+ syncNote(el);if(!st(SK,JSON.stringify(EDITS)))aviso('Não foi possível salvar no navegador (armazenamento indisponível). Use “Arquivo › Baixar HTML corrigido” para não perder as correções.','erro');count();}
+document.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('[data-ek]');if(!el||!editando())return;clearTimeout(tmr);tmr=setTimeout(()=>save(el),400);});
+document.addEventListener('focusout',e=>{const el=e.target.closest&&e.target.closest('[data-ek]');if(el&&editando())save(el);});
+document.addEventListener('paste',e=>{const el=e.target.closest&&e.target.closest('[data-ek]');if(!el||!editando())return;
  e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t);});
-document.addEventListener('click',e=>{if(!document.body.classList.contains('editing'))return;const a=e.target.closest('[data-ek] a');if(a&&!e.ctrlKey&&!e.metaKey)e.preventDefault();},true);
-let last=null;document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-ek]');if(el)last=el;});
-const btn=document.getElementById('edit');
-function setMode(on){document.body.classList.toggle('editing',on);btn.classList.toggle('on',on);
- els.forEach(el=>{if(on)el.setAttribute('contenteditable','true');else el.removeAttribute('contenteditable')});
- if(on){document.querySelectorAll('details.notes').forEach(d=>d.open=true);const p=document.getElementById('pop');if(p)p.style.display='none';}
- document.body.classList.remove('navopen');}
-btn.onclick=()=>setMode(!document.body.classList.contains('editing'));
-document.getElementById('ed-done').onclick=()=>setMode(false);
-document.getElementById('ed-undo').onclick=()=>{if(!last){alert('Clique antes no campo que deseja restaurar.');return}const k=last.dataset.ek;
- last.innerHTML=ORIG[k];delete EDITS[k];last.classList.remove('edited');syncNote(last);st(SK,JSON.stringify(EDITS));count();};
-document.getElementById('ed-mark').onclick=()=>document.body.classList.toggle('noedmark');
-document.getElementById('ed-reset').onclick=()=>{if(!confirm('Descartar todas as correções salvas neste navegador para este arquivo?'))return;
- els.forEach(el=>{const k=el.dataset.ek;if(k in EDITS){el.innerHTML=ORIG[k];el.classList.remove('edited');syncNote(el)}});EDITS={};st(SK,'{}');count();};
-function dl(name,data,type){const b=new Blob([data],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
- setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);}
-function stamp(){const d=new Date();return d.getDate()+'-'+(d.getMonth()+1)+'-'+d.getFullYear();}
-function txt(h){const d=document.createElement('div');d.innerHTML=h.replace(/<\/(p|li)>/g,' $&');return d.textContent.replace(/\s+/g,' ').trim();}
-document.getElementById('ed-txt').onclick=()=>{const ks=Object.keys(EDITS);if(!ks.length){alert('Não há correções.');return}
- let out='Lista de correções · '+document.title+' · '+stamp()+'\n\n';ks.forEach((k,i)=>{out+=(i+1)+'. '+(LABEL[k]||k)+'\n   Antes: '+txt(ORIG[k]||'')+'\n   Depois: '+txt(EDITS[k])+'\n\n'});
- dl(FNAME+' - correcoes '+stamp()+'.txt',out,'text/plain;charset=utf-8');};
-document.getElementById('ed-json').onclick=()=>dl(FNAME+' - backup das correcoes '+stamp()+'.json',JSON.stringify({key:SK,edits:EDITS},null,1),'application/json');
-const fi=document.getElementById('ed-file');
-document.getElementById('ed-imp').onclick=()=>fi.click();
-fi.onchange=()=>{const f=fi.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);const ed=o.edits||o;
- Object.assign(EDITS,ed);st(SK,JSON.stringify(EDITS));const n=apply();count();alert(n+' campo(s) aplicados a partir do backup.')}catch(e){alert('Arquivo de backup inválido.')}fi.value='';};r.readAsText(f);};
-document.getElementById('ed-html').onclick=()=>{const was=document.body.classList.contains('editing');if(was)setMode(false);
- const qi=document.getElementById('q');if(qi&&qi.value){qi.value='';qi.dispatchEvent(new Event('input'))}
- setTimeout(()=>{const c=document.documentElement.cloneNode(true);
-  c.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));
-  c.querySelectorAll('[data-ek]').forEach(e=>{e.removeAttribute('data-ek');e.removeAttribute('contenteditable');e.classList.remove('edited');if(!e.className)e.removeAttribute('class')});
-  const b=c.querySelector('body');b.classList.remove('editing','flt','navopen','noedmark');
-  c.querySelectorAll('article.tbl.hidden').forEach(a=>a.classList.remove('hidden'));
-  const p=c.querySelector('#pop');if(p){p.removeAttribute('style');p.innerHTML=''}
-  c.removeAttribute('data-theme');
-  const s=[...c.querySelectorAll('script')].find(x=>x.textContent.includes('const FN='));
-  if(s&&typeof FN!=='undefined')s.textContent=s.textContent.replace(/const FN=\{[\s\S]*?\}, LEIS=/,'const FN='+JSON.stringify(FN)+', LEIS=');
-  const html='<!DOCTYPE html>\n'+c.outerHTML.replace(/const SK='[^']*'/,"const SK='"+SK+"-c"+Date.now()+"'");
-  dl(FNAME+' (corrigido '+stamp()+').html',html,'text/html;charset=utf-8');if(was)setMode(true);},350);};
-if(miss.filter(k=>!/^add:/.test(k)).length)console.warn('Correções salvas sem campo correspondente nesta versão:',miss);
-
-/* ---------- itens a conferir ---------- */
-const CONF=[...document.querySelectorAll('main article td, main article .notes li')].filter(e=>/Conferir|conferir (o|a|os|as|n[úu]mero|data|turma|reda)/.test(e.textContent));
-CONF.forEach(e=>e.classList.add('conf'));
-let ci=-1;function confInfo(){const s=document.getElementById('edconf');if(s)s.textContent=CONF.length+' trecho(s) marcados para conferir'+(ci>=0?(' · '+(ci+1)+'/'+CONF.length):'')+'.';}
-confInfo();
-document.getElementById('ed-next').onclick=()=>{if(!CONF.length)return;if(ci>=0)CONF[ci].classList.remove('atual');ci=(ci+1)%CONF.length;const e=CONF[ci];
- const art=e.closest('article');if(art)art.classList.remove('hidden');const d=e.closest('details');if(d)d.open=true;e.classList.add('atual');
- e.scrollIntoView({behavior:'smooth',block:'center'});if(e.hasAttribute('contenteditable'))e.focus();last=e;confInfo();};
-/* ---------- links ---------- */
-let savedRange=null;
-document.addEventListener('selectionchange',()=>{const s=window.getSelection();if(!s.rangeCount)return;const n=s.anchorNode;const el=n&&(n.nodeType===1?n:n.parentElement);
- if(el&&el.closest&&el.closest('[data-ek]')&&document.body.classList.contains('editing'))savedRange=s.getRangeAt(0).cloneRange();});
-function cellOfRange(){if(!savedRange)return null;const n=savedRange.commonAncestorContainer;const el=n.nodeType===1?n:n.parentElement;return el.closest('[data-ek]');}
-document.getElementById('ed-link').onclick=()=>{const el=cellOfRange();if(!el){alert('Selecione, no modo de edição, o trecho que deve virar link.');return}
- let url=prompt('Endereço do link (ex.: https://www.planalto.gov.br/... ou página do tribunal):','https://');if(!url||url==='https://')return;url=url.trim();
- if(!/^https?:\/\//i.test(url))url='https://'+url;
- const s=window.getSelection();s.removeAllRanges();s.addRange(savedRange);
- if(savedRange.collapsed){const t=prompt('Texto do link:',url)||url;document.execCommand('insertHTML',false,'<a href="'+url.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">'+t.replace(/</g,'&lt;')+'</a>');}
- else{document.execCommand('createLink',false,url);}
- el.querySelectorAll('a[href]').forEach(a=>{if(a.getAttribute('href')===url){a.target='_blank';a.rel='noopener';}});
- el.classList.remove('conf');save(el);};
-document.getElementById('ed-unlink').onclick=()=>{const el=cellOfRange();if(!el){alert('Selecione o trecho com link.');return}
- const s=window.getSelection();s.removeAllRanges();s.addRange(savedRange);document.execCommand('unlink');save(el);};
-/* ---------- linhas e tabelas inseridas ---------- */
-const AK=SK+'-adds';let ADDS=[];try{ADDS=JSON.parse(ld(AK)||'[]')}catch(e){ADDS=[]}
-function saveAdds(){if(!st(AK,JSON.stringify(ADDS)))alert('Não foi possível salvar no navegador. Use "baixar HTML corrigido".');}
+document.addEventListener('click',e=>{if(!editando())return;const a=e.target.closest('[data-ek] a');if(a&&!e.ctrlKey&&!e.metaKey)e.preventDefault();},true);
+let last=null;
+document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-ek]');if(el){last=el;estado();ctx()}});
 function reg(el,k){el.dataset.ek=k;if(!(k in ORIG))ORIG[k]='';els.push(el);if(k in EDITS){el.innerHTML=EDITS[k];el.classList.add('edited')}
- if(document.body.classList.contains('editing'))el.setAttribute('contenteditable','true');}
+ if(editando())el.setAttribute('contenteditable','true');}
 function byKey(k){return document.querySelector('[data-ek="'+CSS.escape(k)+'"]');}
 function buildRow(a){const ref=byKey(a.after);if(!ref)return false;const tr0=ref.closest('tr');if(!tr0)return false;
  const tr=document.createElement('tr');tr.className='added';tr.dataset.add=a.id;
  a.spans.forEach((sp,i)=>{const td=document.createElement(i===0&&a.th?'th':'td');if(sp>1)td.colSpan=sp;tr.appendChild(td);reg(td,'add:'+a.id+':'+i)});
- tr0.after(tr);return true;}
+ if(a.pos==='before')tr0.before(tr);else tr0.after(tr);return true;}
 function buildTable(a){const ref=byKey(a.after);if(!ref)return false;const art0=ref.closest('article')||ref.closest('section');if(!art0)return false;
  const art=document.createElement('article');art.className='tbl added';art.id='add-'+a.id;art.dataset.add=a.id;
  const ttl=document.createElement('div');ttl.className='ttl';const h=document.createElement('h3');ttl.appendChild(h);art.appendChild(ttl);
@@ -21192,25 +21260,169 @@ function buildTable(a){const ref=byKey(a.after);if(!ref)return false;const art0=
  return true;}
 let falhas=0;ADDS.forEach(a=>{const ok=a.kind==='row'?buildRow(a):buildTable(a);if(!ok)falhas++});
 if(falhas)console.warn(falhas+' inserção(ões) sem ponto de referência nesta versão do arquivo.');
+/* itens do texto original marcados como excluídos: somem fora da edição; na edição aparecem riscados */
+function alvoHide(k){const el=byKey(k);if(!el)return null;return el.matches('.ttl h3')?el.closest('article'):el.closest('tr');}
+function applyHide(){HIDE.forEach(k=>{const t=alvoHide(k);if(t)t.classList.add('rmv')});}
+applyHide();count();
 function novoId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
-document.getElementById('ed-row').onclick=()=>{if(!last||!last.closest('tr')){alert('Clique antes numa célula da linha abaixo da qual a nova linha deve entrar.');return}
- const tr0=last.closest('tr');const first=tr0.cells[0];if(!first||!first.dataset.ek){alert('Esta linha não aceita inserção.');return}
- const a={id:novoId(),kind:'row',after:first.dataset.ek,spans:[...tr0.cells].map(c=>c.colSpan||1),th:first.tagName==='TH'&&!tr0.closest('thead')};
- ADDS.push(a);saveAdds();buildRow(a);const nt=byKey('add:'+a.id+':0');if(nt){nt.focus();last=nt}};
-document.getElementById('ed-tab').onclick=()=>{if(!last){alert('Clique antes num campo da tabela depois da qual a nova tabela deve entrar.');return}
- const art0=last.closest('article');const ref=art0?art0.querySelector('[data-ek]'):last;
- let cols=parseInt(prompt('Número de colunas da nova tabela:','2'),10);if(!(cols>=1&&cols<=8))return;
- let rows=parseInt(prompt('Número de linhas (sem contar o cabeçalho):','3'),10);if(!(rows>=1&&rows<=60))return;
- const a={id:novoId(),kind:'table',after:ref.dataset.ek,cols,rows};ADDS.push(a);saveAdds();buildTable(a);
- const h=byKey('add:'+a.id+':t');if(h){h.scrollIntoView({block:'center'});h.focus();last=h}};
-document.getElementById('ed-del').onclick=()=>{if(!last){alert('Clique antes na linha ou tabela inserida.');return}
- const host=last.closest('[data-add]');if(!host){alert('Só é possível remover linhas e tabelas inseridas por você. Para o texto original, use a edição do campo.');return}
- const id=host.dataset.add;if(!confirm('Remover esta '+(host.tagName==='TR'?'linha':'tabela')+' inserida e o que foi digitado nela?'))return;
+
+/* ---------- modo de edição ---------- */
+const btn=$('edit');
+/* ao entrar ou sair da edição as notas se abrem e o texto cresce acima de você: guardamos a tabela que estava
+   à vista e a devolvemos ao mesmo ponto da tela */
+function ancora(){const cands=document.querySelectorAll('main article[id], main section.chapter[id], main header.capa[id]');
+ for(const a of cands){if(!a.offsetParent)continue;const r=a.getBoundingClientRect();if(r.bottom>90)return [a,r.top]}return [null,0]}
+function segura(a,y){if(!a)return;let n=0,est=0;const passo=()=>{const d=a.getBoundingClientRect().top-y;if(Math.abs(d)>1){window.scrollBy({top:d,behavior:'instant'});est=0}else est++;
+ if(est<4&&++n<60)requestAnimationFrame(passo)};requestAnimationFrame(passo)}
+function setMode(on){const [anc,y0]=ancora();
+ document.body.classList.toggle('editing',on);btn.classList.toggle('on',on);
+ els.forEach(el=>{if(on)el.setAttribute('contenteditable','true');else el.removeAttribute('contenteditable')});
+ if(on){document.querySelectorAll('details.notes').forEach(d=>d.open=true);const p=$('pop');if(p)p.style.display='none';}
+ fechaPops();document.body.classList.remove('navopen');estado();ctx();altura();
+ requestAnimationFrame(()=>{const b=document.getElementById('edbar');const h=on&&b?b.getBoundingClientRect().bottom:0;segura(anc,Math.max(y0,h+12))});}
+/* a página desce o tanto da barra, para a barra não cobrir o texto */
+function altura(){requestAnimationFrame(()=>{const b=document.getElementById('edbar');if(b&&b.offsetHeight)document.documentElement.style.setProperty('--edh',b.offsetHeight+'px')})}
+window.addEventListener('resize',()=>{if(editando())altura()});
+btn.onclick=()=>setMode(!editando());
+$('ed-done').onclick=()=>setMode(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&editando()){if(document.querySelector('.edpop.on')){fechaPops();return}}});
+
+/* ---------- barra: estado dos botões e linha de contexto ---------- */
+const TB=$('edbar');
+TB.addEventListener('mousedown',e=>{if(e.target.closest('button')&&!e.target.closest('.edpop'))e.preventDefault();}); // não tira o cursor do campo
+function campoOk(){return last&&document.body.contains(last)}
+function estado(){const temCampo=campoOk();const naTab=temCampo&&!!last.closest('article');const naLinha=temCampo&&!!last.closest('tbody tr, table tr')&&!last.closest('thead');
+ const inserida=temCampo&&!!last.closest('[data-add]');
+ TB.querySelectorAll('[data-q]').forEach(b=>{const q=b.dataset.q;b.disabled=!(q==='campo'?temCampo:q==='tab'?naTab:q==='linha'?naLinha:true);});
+ const rm=$('ed-del');if(rm){const tr=temCampo&&last.closest('tr');rm.querySelector('span').textContent=tr&&tr.classList.contains('rmv')?'Restaurar':'Excluir';}
+ const rt=$('ed-deltab');if(rt){const art=temCampo&&last.closest('article');rt.querySelector('span').textContent=art&&art.classList.contains('rmv')?'Restaurar':'Excluir';}
+ void inserida;}
+function ctx(){const c=$('ed-ctx');if(!c)return;clearTimeout(avisoT);c.className='ctx';
+ if(!campoOk()){c.textContent='Clique em um título, célula ou nota de rodapé para corrigir. As alterações são salvas sozinhas neste navegador.';return}
+ const k=last.dataset.ek;const tipo=last.matches('.notes li')?'Nota de rodapé':last.matches('th')?'Célula de título':last.matches('td')?'Célula':'Título';
+ c.textContent=tipo+': '+(LABEL[k]||rotulo(last))+(k in EDITS?' · corrigido':'')+(last.closest('.rmv')?' · excluído':'');}
+
+/* ---------- texto ---------- */
+function cmd(c){if(!campoOk()){aviso('Clique antes no campo e selecione o trecho.');return}document.execCommand(c,false,null);save(last);}
+$('ed-it').onclick=()=>cmd('italic');
+$('ed-un').onclick=()=>cmd('underline');
+$('ed-clr').onclick=()=>cmd('removeFormat');
+$('ed-undo').onclick=()=>{if(!campoOk()){aviso('Clique antes no campo que deseja restaurar.');return}const k=last.dataset.ek;
+ if(!(k in EDITS)){aviso('Este campo não tem correção.');return}
+ last.innerHTML=ORIG[k];delete EDITS[k];last.classList.remove('edited');syncNote(last);st(SK,JSON.stringify(EDITS));count();ctx();aviso('Texto original restaurado.','ok');};
+
+/* ---------- janelinhas da barra (link e nova tabela) ---------- */
+function fechaPops(){document.querySelectorAll('.edpop.on').forEach(p=>p.classList.remove('on'));}
+function abrePop(id,ancora){fechaPops();const p=$(id);const r=ancora.getBoundingClientRect();p.classList.add('on');
+ const w=p.offsetWidth;p.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px';p.style.top=(r.bottom+6)+'px';return p;}
+document.addEventListener('mousedown',e=>{if(!e.target.closest('.edpop')&&!e.target.closest('#edbar'))fechaPops();});
+let savedRange=null;
+document.addEventListener('selectionchange',()=>{const s=window.getSelection();if(!s.rangeCount)return;const n=s.anchorNode;const el=n&&(n.nodeType===1?n:n.parentElement);
+ if(el&&el.closest&&el.closest('[data-ek]')&&editando())savedRange=s.getRangeAt(0).cloneRange();});
+function cellOfRange(){if(!savedRange)return null;const n=savedRange.commonAncestorContainer;const el=n.nodeType===1?n:n.parentElement;return el&&el.closest('[data-ek]');}
+$('ed-link').onclick=()=>{const el=cellOfRange();if(!el){aviso('Selecione, dentro de um campo, o trecho que deve virar link.');return}
+ const p=abrePop('pop-link',$('ed-link'));const u=$('lk-url'),t=$('lk-txt');u.value='https://';
+ $('lk-txtrow').style.display=savedRange.collapsed?'':'none';t.value='';setTimeout(()=>{u.focus();u.select()},30);};
+$('lk-ok').onclick=()=>{const el=cellOfRange();let url=$('lk-url').value.trim();if(!el||!url||url==='https://'){fechaPops();return}
+ if(!/^https?:\/\//i.test(url))url='https://'+url;
+ el.focus();const s=window.getSelection();s.removeAllRanges();s.addRange(savedRange);
+ if(savedRange.collapsed){const t=$('lk-txt').value.trim()||url;document.execCommand('insertHTML',false,'<a href="'+url.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">'+t.replace(/</g,'&lt;')+'</a>');}
+ else{document.execCommand('createLink',false,url);}
+ el.querySelectorAll('a[href]').forEach(a=>{if(a.getAttribute('href')===url){a.target='_blank';a.rel='noopener';}});
+ el.classList.remove('conf');save(el);fechaPops();aviso('Link aplicado.','ok');};
+$('lk-no').onclick=fechaPops;
+['lk-url','lk-txt'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('lk-ok').click()}if(e.key==='Escape')fechaPops();}));
+$('ed-unlink').onclick=()=>{const el=cellOfRange();if(!el){aviso('Selecione o trecho que tem o link.');return}
+ el.focus();const s=window.getSelection();s.removeAllRanges();s.addRange(savedRange);document.execCommand('unlink');save(el);aviso('Link removido.','ok');};
+
+/* ---------- tabela ---------- */
+function novaLinha(pos){if(!campoOk()||!last.closest('tr')){aviso('Clique antes numa célula da linha de referência.');return}
+ const tr0=last.closest('tr');if(tr0.closest('thead')&&pos==='before'){aviso('Não dá para inserir acima do cabeçalho da tabela.');return}
+ const first=tr0.cells[0];if(!first||!first.dataset.ek){aviso('Esta linha não aceita inserção.');return}
+ const a={id:novoId(),kind:'row',pos,after:first.dataset.ek,spans:[...tr0.cells].map(c=>c.colSpan||1),th:first.tagName==='TH'&&!tr0.closest('thead')};
+ ADDS.push(a);saveAdds();buildRow(a);count();const nt=byKey('add:'+a.id+':0');if(nt){nt.focus();last=nt;estado();ctx()}aviso('Linha inserida '+(pos==='before'?'acima.':'abaixo.'),'ok');}
+$('ed-rowup').onclick=()=>novaLinha('before');
+$('ed-row').onclick=()=>novaLinha('after');
+/* grade para escolher o tamanho da tabela nova */
+const GC=8,GR=10;const grade=$('tb-grade');let gsel=[2,3];
+for(let r=1;r<=GR;r++)for(let c=1;c<=GC;c++){const b=document.createElement('button');b.type='button';b.dataset.c=c;b.dataset.r=r;grade.appendChild(b);}
+function marcaGrade(c,r){gsel=[c,r];grade.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.c<=c&&+b.dataset.r<=r));$('tb-tam').textContent=c+' coluna'+(c>1?'s':'')+' × '+r+' linha'+(r>1?'s':'')+' (mais o cabeçalho)';}
+grade.addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b)marcaGrade(+b.dataset.c,+b.dataset.r)});
+grade.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;marcaGrade(+b.dataset.c,+b.dataset.r);criaTabela();});
+$('ed-tab').onclick=()=>{if(!campoOk()||!last.closest('article,section')){aviso('Clique antes num campo da tabela depois da qual a nova deve entrar.');return}abrePop('pop-tab',$('ed-tab'));marcaGrade(gsel[0],gsel[1]);};
+function criaTabela(){const art0=last&&last.closest('article');const ref=art0?art0.querySelector('[data-ek]'):last;if(!ref){fechaPops();return}
+ const [cols,rows]=gsel;const a={id:novoId(),kind:'table',after:ref.dataset.ek,cols,rows};ADDS.push(a);saveAdds();buildTable(a);count();fechaPops();
+ const h=byKey('add:'+a.id+':t');if(h){h.scrollIntoView({block:'center'});h.focus();last=h;estado();ctx()}aviso('Tabela nova inserida: dê um título e preencha as células.','ok');}
+function removeInserido(host){const id=host.dataset.add;
  const dep=new Set([id]);let mudou=true;while(mudou){mudou=false;ADDS.forEach(a=>{const m=(a.after||'').match(/^add:([^:]+):/);if(m&&dep.has(m[1])&&!dep.has(a.id)){dep.add(a.id);mudou=true}})}
  ADDS=ADDS.filter(a=>!dep.has(a.id));Object.keys(EDITS).forEach(k=>{const m=k.match(/^add:([^:]+):/);if(m&&dep.has(m[1]))delete EDITS[k]});
  document.querySelectorAll('[data-add]').forEach(x=>{if(dep.has(x.dataset.add))x.remove()});els=els.filter(e=>document.body.contains(e));
- saveAdds();st(SK,JSON.stringify(EDITS));count();last=null;};
+ saveAdds();st(SK,JSON.stringify(EDITS));count();last=null;estado();ctx();}
+function alternaExclusao(alvo,chave,nome){const i=HIDE.indexOf(chave);
+ if(i>=0){HIDE.splice(i,1);alvo.classList.remove('rmv');saveHide();count();estado();ctx();aviso(nome+' restaurada.','ok');return}
+ HIDE.push(chave);alvo.classList.add('rmv');saveHide();count();estado();ctx();aviso(nome+' excluída: fica riscada enquanto você edita e some na leitura, na impressão e no HTML corrigido. Para desfazer, clique nela e use “Restaurar”.','ok');}
+$('ed-del').onclick=()=>{if(!campoOk()||!last.closest('tr')){aviso('Clique antes numa célula da linha.');return}
+ const tr=last.closest('tr');if(tr.closest('thead')){aviso('O cabeçalho não pode ser excluído; exclua a tabela inteira.');return}
+ if(tr.dataset.add){if(confirm('Excluir a linha inserida e o que foi digitado nela?'))removeInserido(tr);return}
+ const k=tr.cells[0]&&tr.cells[0].dataset.ek;if(!k){aviso('Esta linha não pode ser excluída.');return}alternaExclusao(tr,k,'Linha');};
+$('ed-deltab').onclick=()=>{if(!campoOk()||!last.closest('article')){aviso('Clique antes num campo da tabela.');return}
+ const art=last.closest('article');if(art.dataset.add){if(confirm('Excluir a tabela inserida e o que foi digitado nela?'))removeInserido(art);return}
+ const h=art.querySelector('.ttl h3[data-ek]');if(!h){aviso('Esta tabela não pode ser excluída.');return}alternaExclusao(art,h.dataset.ek,'Tabela');};
 
+/* ---------- itens a conferir ---------- */
+const CONF=[...document.querySelectorAll('main article td, main article .notes li')].filter(e=>/Conferir|conferir (o|a|os|as|n[úu]mero|data|turma|reda)/.test(e.textContent));
+CONF.forEach(e=>e.classList.add('conf'));
+let ci=-1;function confInfo(){const s=$('edconf');if(s)s.textContent=CONF.length?((ci>=0?(ci+1)+' de ':'')+CONF.length):'nenhum';}
+confInfo();
+function irConf(d){if(!CONF.length)return;if(ci>=0)CONF[ci].classList.remove('atual');ci=(ci+d+CONF.length)%CONF.length;const e=CONF[ci];
+ const art=e.closest('article');if(art)art.classList.remove('hidden');const dd=e.closest('details');if(dd)dd.open=true;e.classList.add('atual');
+ e.scrollIntoView({behavior:'smooth',block:'center'});if(e.hasAttribute('contenteditable'))e.focus();last=e;estado();ctx();confInfo();}
+$('ed-next').onclick=()=>irConf(1);
+$('ed-prev').onclick=()=>irConf(-1);
+
+/* ---------- menu Arquivo ---------- */
+$('ed-menu').onclick=()=>{const p=$('pop-arq');if(p.classList.contains('on')){fechaPops();return}abrePop('pop-arq',$('ed-menu'));const r=$('ed-menu').getBoundingClientRect();p.style.left=Math.max(8,r.right-p.offsetWidth)+'px';};
+$('pop-arq').addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(fechaPops,0)});
+$('ed-mark').onclick=()=>document.body.classList.toggle('noedmark');
+$('ed-reset').onclick=()=>{if(!confirm('Descartar TODAS as correções, linhas e tabelas inseridas e exclusões salvas neste navegador para este arquivo?'))return;
+ els.forEach(el=>{const k=el.dataset.ek;if(k in EDITS){el.innerHTML=ORIG[k];el.classList.remove('edited');syncNote(el)}});EDITS={};st(SK,'{}');
+ document.querySelectorAll('[data-add]').forEach(x=>x.remove());els=els.filter(e=>document.body.contains(e));ADDS=[];saveAdds();
+ document.querySelectorAll('.rmv').forEach(x=>x.classList.remove('rmv'));HIDE=[];saveHide();last=null;count();estado();ctx();aviso('Todas as alterações foram descartadas.','ok');};
+function dl(name,data,type){const b=new Blob([data],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);}
+function stamp(){const d=new Date();return d.getDate()+'-'+(d.getMonth()+1)+'-'+d.getFullYear();}
+function txt(h){const d=document.createElement('div');d.innerHTML=h.replace(/<\/(p|li)>/g,' $&');return d.textContent.replace(/\s+/g,' ').trim();}
+$('ed-txt').onclick=()=>{const ks=Object.keys(EDITS);if(!ks.length&&!HIDE.length&&!ADDS.length){aviso('Não há alterações.');return}
+ let out='Lista de correções · '+document.title+' · '+stamp()+'\n\n';let i=0;
+ ks.forEach(k=>{out+=(++i)+'. '+(LABEL[k]||k)+'\n   Antes: '+txt(ORIG[k]||'')+'\n   Depois: '+txt(EDITS[k])+'\n\n'});
+ HIDE.forEach(k=>{const el=byKey(k);out+=(++i)+'. Excluída: '+(LABEL[k]||k)+(el?'\n   Texto: '+txt(el.closest('tr')&&!el.matches('.ttl h3')?el.closest('tr').innerHTML:el.innerHTML):'')+'\n\n'});
+ if(ADDS.length)out+=(++i)+'. Linhas e tabelas inseridas: '+ADDS.length+' (o conteúdo aparece acima, como correção de campo).\n';
+ dl(FNAME+' - correcoes '+stamp()+'.txt',out,'text/plain;charset=utf-8');};
+$('ed-json').onclick=()=>dl(FNAME+' - backup das correcoes '+stamp()+'.json',JSON.stringify({key:SK,edits:EDITS,adds:ADDS,hide:HIDE},null,1),'application/json');
+const fi=$('ed-file');
+$('ed-imp').onclick=()=>fi.click();
+fi.onchange=()=>{const f=fi.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);const ed=o.edits||o;
+ Object.assign(EDITS,ed);st(SK,JSON.stringify(EDITS));
+ let novos=0;(o.adds||[]).forEach(a=>{if(!ADDS.some(x=>x.id===a.id)){ADDS.push(a);if(a.kind==='row'?buildRow(a):buildTable(a))novos++}});if(o.adds)saveAdds();
+ (o.hide||[]).forEach(k=>{if(!HIDE.includes(k))HIDE.push(k)});if(o.hide){saveHide();applyHide()}
+ const n=apply();count();aviso(n+' campo(s), '+novos+' inserção(ões) e '+(o.hide||[]).length+' exclusão(ões) aplicados a partir do backup.','ok')}catch(e){aviso('Arquivo de backup inválido.','erro')}fi.value='';};r.readAsText(f);};
+$('ed-html').onclick=()=>{const was=editando();if(was)setMode(false);
+ const qi=$('q');if(qi&&qi.value){qi.value='';qi.dispatchEvent(new Event('input'))}
+ setTimeout(()=>{const c=document.documentElement.cloneNode(true);
+  c.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));
+  c.querySelectorAll('.rmv').forEach(x=>x.remove());
+  c.querySelectorAll('[data-ek]').forEach(e=>{e.removeAttribute('data-ek');e.removeAttribute('contenteditable');e.classList.remove('edited','conf','atual');if(!e.className)e.removeAttribute('class')});
+  c.querySelectorAll('[data-add]').forEach(e=>{e.removeAttribute('data-add');e.classList.remove('added')});
+  const b=c.querySelector('body');b.classList.remove('editing','flt','navopen','noedmark');
+  c.querySelectorAll('article.tbl.hidden').forEach(a=>a.classList.remove('hidden'));
+  const p=c.querySelector('#pop');if(p){p.removeAttribute('style');p.innerHTML=''}
+  c.removeAttribute('data-theme');
+  const s=[...c.querySelectorAll('script')].find(x=>x.textContent.includes('const FN='));
+  if(s&&typeof FN!=='undefined')s.textContent=s.textContent.replace(/const FN=\{[\s\S]*?\}, LEIS=/,'const FN='+JSON.stringify(FN)+', LEIS=');
+  const html='<!DOCTYPE html>\n'+c.outerHTML.replace(/const SK='[^']*'/,"const SK='"+SK+"-c"+Date.now()+"'");
+  dl(FNAME+' (corrigido '+stamp()+').html',html,'text/html;charset=utf-8');if(was)setMode(true);},350);};
+if(miss.filter(k=>!/^add:/.test(k)).length)console.warn('Correções salvas sem campo correspondente nesta versão:',miss);
+estado();ctx();
 })();
 </script>
 <script>
@@ -21220,7 +21432,7 @@ function ls(){try{return window.localStorage}catch(e){return null}}
 const S=ls();
 function chaves(){const out=[];if(!S)return out;for(let i=0;i<S.length;i++){const k=S.key(i);if(k&&k.indexOf(PFX)===0&&k!==LAST)out.push(k)}return out.sort()}
 function resumo(){let est=0,cor=0;try{const s=JSON.parse(S.getItem(PFX+'-study')||'{}');est=Object.values(s).filter(Boolean).length}catch(e){}
- try{cor=Object.keys(JSON.parse(S.getItem(PFX+'-edits')||'{}')).length}catch(e){}try{cor+=JSON.parse(S.getItem(PFX+'-edits-adds')||'[]').length}catch(e){}return {est,cor}}
+ try{cor=Object.keys(JSON.parse(S.getItem(PFX+'-edits')||'{}')).length}catch(e){}try{cor+=JSON.parse(S.getItem(PFX+'-edits-adds')||'[]').length}catch(e){}try{cor+=JSON.parse(S.getItem(PFX+'-edits-hide')||'[]').length}catch(e){}return {est,cor}}
 function hoje(){const d=new Date();return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()}
 function info(){const el=document.getElementById('bk-info');if(!el)return;
  if(!S){el.className='alerta';el.textContent='Este navegador não permite salvar dados neste arquivo. Use sempre o botão de baixar.';return}
@@ -21290,14 +21502,17 @@ document.addEventListener('focusout',()=>setTimeout(info,600));
  <div class="row"><span></span><button data-p="x" title="Apagar marcações do trecho">⌫</button><button data-p="ler" title="Ler o trecho em voz alta">🔊</button></div>
 </div>
 <div id="leitor">
- <button id="tPrev" title="Trecho anterior">⏮</button><button id="tPlay" title="Ler / pausar">▶</button><button id="tNext" title="Próximo trecho">⏭</button><button id="tStop" title="Parar">⏹</button>
- <select id="tVoz" title="Voz"><option value="faber">Faber</option><option value="sis">Voz do sistema</option></select>
- <select id="tVel" title="Velocidade"><option>0.8</option><option selected>1</option><option>1.1</option><option>1.2</option><option>1.35</option><option>1.5</option><option>1.75</option><option>2</option></select>
- <label><input type="checkbox" id="tSeg" checked> acompanhar</label>
+ <button id="tPrev" title="Trecho anterior">⏮</button><button id="tPlay" class="play" title="Ler / pausar">▶</button><button id="tNext" title="Próximo trecho">⏭</button><button id="tStop" title="Parar e fechar">⏹</button>
+ <select id="tVel" title="Velocidade da leitura"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.1">1,1×</option><option value="1.2">1,2×</option><option value="1.35">1,35×</option><option value="1.5">1,5×</option><option value="1.75">1,75×</option><option value="2">2×</option></select>
  <div class="inst" id="tInst"><span id="tInstTx">A voz Faber precisa ser instalada uma vez neste aparelho (cerca de 60 MB).</span>
   <button id="tInstOk">Instalar</button><button id="tInstNo">Usar voz do sistema</button><div class="barra"><i id="tBar"></i></div></div>
- <div class="st" id="tSt"></div>
+ <div class="st" id="tSt" role="status"></div>
 </div>
+<div id="impdlg" role="dialog" aria-label="Imprimir"><div class="box"><h3>Imprimir</h3>
+ <label><input type="radio" name="impn" value="com" checked><span>Com as notas de rodapé<small>As notas saem abaixo de cada tabela, como na tela.</small></span></label>
+ <label><input type="radio" name="impn" value="sem"><span>Sem as notas de rodapé<small>Só as tabelas; os números das notas também saem do texto.</small></span></label>
+ <p>Sai o que está escolhido no índice (a disciplina selecionada, ou todas). Na janela de impressão do navegador dá para salvar em PDF e escolher as páginas. A escolha fica guardada e vale também para o Ctrl+P.</p>
+ <div class="edpopbtns"><button id="imp-no" class="sec">Cancelar</button><button id="imp-ok" class="pri">Imprimir</button></div></div></div>
 <script>/* =========================================================================
    frases.js
    -------------------------------------------------------------------------
@@ -21971,7 +22186,7 @@ function trechosDe(b){const out=[];
  const h=b.querySelector('.ttl h3');if(h)out.push(...pedacos(limpo(h),h));
  const dc=b.querySelector('.dcap');if(dc)dc.querySelectorAll('p,li').forEach(p=>out.push(...pedacos(limpo(p),p)));
  const hd=[...b.querySelectorAll('thead th')].map(limpo);
- b.querySelectorAll('tbody tr').forEach(tr=>{const cs=[...tr.children].map(limpo).filter(Boolean);if(!cs.length)return;
+ b.querySelectorAll('tbody tr').forEach(tr=>{if(tr.classList.contains('rmv'))return;const cs=[...tr.children].map(limpo).filter(Boolean);if(!cs.length)return;
   let t=cs.length===2&&hd.length!==2?cs[0]+': '+cs[1]:cs.map((c,i)=>(i>0&&hd[i]&&hd.length>2?hd[i]+': ':'')+c).join('. ');out.push(...pedacos(t,tr))});
  return out}
 function visivelOk(el){return !el.closest('.dhide,.hidden')&&el.offsetParent!==null}
@@ -21982,7 +22197,7 @@ function lerDe(el){parar(true);blocos=[...main.querySelectorAll('section.volume,
 function lerTexto(t){parar(true);blocos=[];bi=0;fila=pedacos((t||'').replace(/\s+/g,' ').trim(),null);idx=0;L.classList.add('on');tocar()}
 function fala(t){return window.Abreviaturas?Abreviaturas.paraFala(t):t}
 let marcado=null;function marca(el){if(marcado)marcado.classList.remove('lendo');marcado=el;if(el){el.classList.add('lendo');if(tSeg.checked){const r=el.getBoundingClientRect();if(r.top<70||r.bottom>window.innerHeight-110)el.scrollIntoView({block:'center',behavior:'smooth'})}}}
-function status(t){tSt.textContent=t}
+let stT=null;function status(t){t=t||'';tSt.textContent=t;const prog=/^\d+ · /.test(t);L.title=prog?t:'';tPlay.classList.toggle('prep',/^Preparando/.test(t));tSt.classList.toggle('on',!!t&&!prog);clearTimeout(stT);if(t&&!prog&&!/^Preparando/.test(t))stT=setTimeout(()=>tSt.classList.remove('on'),5000)}
 // motor do sistema
 function vozSistema(){const vs=speechSynthesis.getVoices().filter(v=>/^pt(-|_)?BR/i.test(v.lang));return vs.find(v=>/google|francisca|antonio|natural/i.test(v.name))||vs[0]||null}
 // motor Faber (Piper em worker)
@@ -22059,6 +22274,18 @@ main.querySelectorAll('article.tbl .ttl').forEach(t=>{const b=document.createEle
 main.addEventListener('click',e=>{const b=e.target.closest('button.lerbtn');if(b){e.preventDefault();lerDe(b.closest('article'))}});
 setInterval(()=>{if(tocando&&tVoz.value==='sis'&&window.speechSynthesis&&speechSynthesis.speaking){speechSynthesis.pause();speechSynthesis.resume()}},12000);
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
+
+/* ---------- 5. impressão com ou sem as notas de rodapé ---------- */
+const imp=document.getElementById('impdlg');
+function modoImp(){return get('-imp')==='sem'?'sem':'com'}
+function aplicaImp(m){document.body.classList.toggle('imp-sem-notas',m==='sem')}
+window.addEventListener('beforeprint',()=>aplicaImp(modoImp()));
+window.addEventListener('afterprint',()=>document.body.classList.remove('imp-sem-notas'));
+document.getElementById('imprimir').onclick=()=>{const r=imp.querySelector('input[value="'+modoImp()+'"]');if(r)r.checked=true;imp.classList.add('on')};
+document.getElementById('imp-no').onclick=()=>imp.classList.remove('on');
+imp.addEventListener('click',e=>{if(e.target===imp)imp.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')imp.classList.remove('on')});
+document.getElementById('imp-ok').onclick=()=>{const m=imp.querySelector('input[name=impn]:checked').value;put('-imp',m);imp.classList.remove('on');aplicaImp(m);setTimeout(()=>window.print(),80)};
 })();
 </script>
 </body></html>
