@@ -2,7 +2,8 @@
 
 Apostilas em tabelas para a magistratura (Cível em Espécie e Crimes em Espécie), publicadas no GitHub Pages.
 
-- `index.html`: página inicial, com escolha da série e da disciplina.
+- `index.html`: página inicial, com as disciplinas separadas em Direito Privado, Direito Público e Direito Penal, os atalhos para as séries completas e ⚙ Configurações.
+- Configurações (na página inicial, ou em ajustes › Disciplinas e grupos…, na barra lateral das séries): mudar cada disciplina de grupo e de ordem, voltar à organização original e criar disciplinas novas (nome e grupo). A disciplina nova abre com uma tabela inicial em branco, que se preenche e se amplia pela edição (Inserir › Tabela nova ou Mapa mental novo); as do grupo Direito Penal ficam na série Crimes em Espécie e as demais na Cível em Espécie. Disciplinas criadas podem ser renomeadas e excluídas (com o que foi feito nelas). A configuração fica no navegador e entra no "baixar meus dados" de cada série.
 - `civel.html`, `crimes.html`: as séries, cada uma em um arquivo (seleção de disciplina, numeração de volumes por disciplina, barra lateral recolhível, canetas de marca-texto e de cor da letra, leitura em voz), com visual em vidro.
 - Índice: no alto ficam o título, os atalhos, a busca, a disciplina, a lei, as abas Por volume e Por lei e o progresso; a lista rola sozinha e acompanha a tabela que está na tela; no rodapé ficam editar, imprimir, notas e ajustes (voz da leitura e cópia de segurança dos dados; um ponto laranja avisa quando o backup está atrasado).
 - Edição (botão "✎ editar"): barra no alto da página com grupos Texto (itálico, sublinhado, limpar, voltar ao original), Link (inserir, remover), Tabela e Conferir (anterior e próximo item marcado), e o menu Arquivo (baixar HTML corrigido, lista de correções, backup e importação, descartar).

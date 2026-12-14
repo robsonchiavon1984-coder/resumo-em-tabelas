@@ -28,14 +28,193 @@ header{margin:12px 12px 0;border-radius:26px;background:linear-gradient(160deg,r
 .serie li a:hover{background:rgba(255,255,255,.8);box-shadow:0 2px 10px rgba(22,42,72,.08)}
 a.tudo{border-radius:999px;background:linear-gradient(135deg,#1f3a5f,#2f5b8c);box-shadow:0 4px 14px rgba(31,58,95,.28),inset 0 1px 0 rgba(255,255,255,.2)}
 main{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+
+/* ===== configurações: disciplinas, grupos e ordem ===== */
+html.rc-aberto,html.rc-aberto body{overflow:hidden}
+#rtcfg{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(10,20,34,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#rtcfg.on{display:flex}
+#rtcfg .rc-box{width:min(760px,100%);max-height:100%;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;color:#1e2328;
+ background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.8);-webkit-backdrop-filter:blur(24px) saturate(175%);backdrop-filter:blur(24px) saturate(175%);
+ box-shadow:0 24px 60px rgba(8,20,38,.35),inset 0 1px 0 rgba(255,255,255,.9);font-family:Cambria,Caladea,Georgia,serif}
+[data-theme=dark] #rtcfg .rc-box{background:rgba(28,36,45,.92);color:#e3e8ee;border-color:rgba(255,255,255,.1)}
+#rtcfg .rc-top{display:flex;align-items:center;padding:14px 18px 10px;border-bottom:1px solid rgba(31,58,95,.12)}
+#rtcfg .rc-top h3{flex:1;margin:0;font-weight:normal;font-size:20px;color:#1f3a5f}
+[data-theme=dark] #rtcfg .rc-top h3,[data-theme=dark] #rtcfg h4{color:#9cc3e6}
+#rtcfg .rc-x{width:34px;height:34px;border-radius:50%;border:1px solid rgba(31,58,95,.15);background:rgba(255,255,255,.6);font-size:20px;line-height:1;cursor:pointer;color:inherit}
+#rtcfg .rc-corpo{overflow:auto;padding:6px 18px 14px}
+#rtcfg h4{margin:14px 0 8px;font-weight:normal;font-size:16.5px;color:#1f3a5f}
+#rtcfg .rc-nova{display:flex;gap:8px;flex-wrap:wrap}
+#rtcfg input[type=text],#rtcfg select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #cfd8df;border-radius:12px;background:rgba(255,255,255,.85);color:inherit;min-width:0}
+[data-theme=dark] #rtcfg input[type=text],[data-theme=dark] #rtcfg select{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+#rtcfg #rc-nome{flex:1 1 240px}
+#rtcfg .rc-dica{margin:8px 0 0;font-size:13.5px;color:#5d6b78;text-align:justify}
+#rtcfg .rc-pri,#rtcfg .rc-sec{font:inherit;font-size:14.5px;border-radius:999px;padding:8px 16px;cursor:pointer}
+#rtcfg .rc-pri{border:0;color:#fff;background:linear-gradient(135deg,#1f3a5f,#2f5b8c);box-shadow:0 3px 10px rgba(31,58,95,.3)}
+#rtcfg .rc-sec{border:1px solid #cfd8df;background:rgba(255,255,255,.6);color:inherit;margin-top:10px}
+[data-theme=dark] #rtcfg .rc-sec{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+#rtcfg .rc-grp h5{margin:12px 0 4px;font-weight:normal;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#2e6f73}
+#rtcfg .rc-item{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid rgba(31,58,95,.08);margin-bottom:4px}
+[data-theme=dark] #rtcfg .rc-item{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.07)}
+#rtcfg .rc-item.nova{background:rgba(227,241,230,.75)}
+[data-theme=dark] #rtcfg .rc-item.nova{background:rgba(46,125,79,.16)}
+#rtcfg .rc-n,#rtcfg .rc-ren{flex:1;min-width:0;font-size:15px}
+#rtcfg .rc-ren{padding:5px 8px!important}
+#rtcfg .rc-item small{color:#5d6b78;font-size:12px;min-width:44px}
+#rtcfg .rc-item select{font-size:13.5px;padding:5px 6px}
+#rtcfg .rc-item button{width:32px;height:30px;border-radius:9px;border:1px solid #cfd8df;background:rgba(255,255,255,.7);cursor:pointer;font:inherit;color:inherit}
+#rtcfg .rc-item button:disabled{opacity:.3;cursor:default}
+#rtcfg .rc-item button.rc-del{width:auto;padding:0 10px;color:#b0501e}
+[data-theme=dark] #rtcfg .rc-item button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+#rtcfg .rc-vazio{margin:2px 0 6px;color:#5d6b78;font-size:13.5px}
+#rtcfg .rc-rod{display:flex;align-items:center;gap:10px;padding:10px 18px;border-top:1px solid rgba(31,58,95,.12)}
+#rtcfg #rc-st{flex:1;font-size:13.5px;color:#5d6b78}#rtcfg #rc-st.ok{color:#1f7a4d}#rtcfg #rc-st.aviso{color:#9a5513}#rtcfg #rc-st.erro{color:#b3261e}
+@media (max-width:620px){#rtcfg .rc-item{flex-wrap:wrap}#rtcfg .rc-n,#rtcfg .rc-ren{flex-basis:100%}}
+/* página inicial: grupos */
+#grupos{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px;align-items:start}
+.serie.grupo h2{color:#1f3a5f}
+.serie.grupo[data-g=privado] h2::before,.serie.grupo[data-g=publico] h2::before,.serie.grupo[data-g=penal] h2::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:9px;vertical-align:middle}
+.serie.grupo[data-g=privado] h2::before{background:#2e6f73}.serie.grupo[data-g=publico] h2::before{background:#2f5b8c}.serie.grupo[data-g=penal] h2::before{background:#b03a2e}
+.serie li.nova a span{color:#2e7d4f}
+.serie li.recente a{background:rgba(255,241,214,.9)}
+.serie li.vazio{color:#5d6b78;font-size:14px;padding:6px 10px}
+.series{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 20px!important}
+.series h2{font-size:17px!important;margin:0 8px 0 0!important;color:#5d6b78}
+.series a.tudo{display:inline-block;margin:0;padding:7px 16px}
+header{position:relative}
+#rt-cfg{position:absolute;top:14px;right:16px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+#rt-cfg:hover{background:rgba(255,255,255,.22)}
+@media (max-width:620px){#rt-cfg{position:static;margin-top:12px}}
+/* barra lateral das séries */
+#side .sd-discbtn{display:block;width:100%;margin:0 0 8px;padding:8px 10px;border-radius:12px;border:1px solid var(--gl-campobrd,rgba(255,255,255,.16));background:var(--gl-chip,rgba(255,255,255,.1));color:#fff;font:inherit;font-size:13.5px;text-align:left;cursor:pointer}
+#side .sd-discbtn:hover{background:var(--gl-chiphover,rgba(255,255,255,.18))}
+#side summary small.nova{color:#9fd3b0;font-size:12px}
 </style></head><body>
 <header><h1>Resumo em Tabelas</h1>
-<p>Apostilas em tabelas para a magistratura estadual e federal, com direito material e processual. Escolha a série e a disciplina.</p></header>
-<main><section class="serie"><h2><a href="civel.html?d=">Cível em Espécie</a></h2><p>Direito material e processual civil e público; o Processo Civil inclui as Ações em Espécie</p><ul><li><a href="civel.html?d=empresarial">Direito Empresarial<span>4 volumes</span></a></li><li><a href="civel.html?d=consumidor">Direito do Consumidor<span>1 volume</span></a></li><li><a href="civel.html?d=eca">Criança e Adolescente (ECA)<span>1 volume</span></a></li><li><a href="civel.html?d=civil">Direito Civil<span>5 volumes</span></a></li><li><a href="civel.html?d=legcivil">Legislação Civil Especial<span>1 volume</span></a></li><li><a href="civel.html?d=administrativo">Direito Administrativo<span>5 volumes</span></a></li><li><a href="civel.html?d=ambiental">Direito Ambiental<span>4 volumes</span></a></li><li><a href="civel.html?d=tributario">Direito Tributário<span>11 volumes</span></a></li><li><a href="civel.html?d=constitucional">Direito Constitucional<span>14 volumes</span></a></li><li><a href="civel.html?d=eleitoral">Direito Eleitoral<span>5 volumes</span></a></li><li><a href="civel.html?d=processocivil">Processo Civil<span>16 volumes</span></a></li><li><a href="civel.html?d=previdenciario">Direito Previdenciário<span>5 volumes</span></a></li><li><a href="civel.html?d=internacional">Direito Internacional Público e Privado<span>3 volumes</span></a></li><li><a href="civel.html?d=dh">Direitos Humanos<span>4 volumes</span></a></li><li><a href="civel.html?d=financeiro">Direito Financeiro<span>4 volumes</span></a></li><li><a href="civel.html?d=economico">Direito Econômico<span>2 volumes</span></a></li></ul><a class="tudo" href="civel.html?d=">abrir a série inteira</a></section><section class="serie"><h2><a href="crimes.html?d=">Crimes em Espécie</a></h2><p>Direito penal e processo penal</p><ul><li><a href="crimes.html?d=especie">Direito Penal — crimes em espécie<span>8 volumes</span></a></li><li><a href="crimes.html?d=geral">Direito Penal — Parte Geral<span>2 volumes</span></a></li><li><a href="crimes.html?d=processo">Processo Penal (ritos e teoria)<span>3 volumes</span></a></li><li><a href="crimes.html?d=execucao">Concurso de crimes e Execução Penal<span>1 volume</span></a></li><li><a href="crimes.html?d=juris">Jurisprudência penal 2025–2026<span>1 volume</span></a></li></ul><a class="tudo" href="crimes.html?d=">abrir a série inteira</a></section>
+<p>Apostilas em tabelas para a magistratura estadual e federal, com direito material e processual. Escolha a disciplina: direito privado, direito público ou direito penal.</p><button id="rt-cfg" type="button" title="Grupos, ordem e disciplinas novas">⚙ Configurações</button></header>
+<main><div id="grupos"><section class="serie grupo" data-g="privado"><h2>Direito Privado</h2><p>6 disciplinas</p><ul><li><a href="civel.html?d=civil">Direito Civil<span>5 volumes</span></a></li><li><a href="civel.html?d=legcivil">Legislação Civil Especial<span>1 volume</span></a></li><li><a href="civel.html?d=processocivil">Processo Civil<span>16 volumes</span></a></li><li><a href="civel.html?d=empresarial">Direito Empresarial<span>4 volumes</span></a></li><li><a href="civel.html?d=consumidor">Direito do Consumidor<span>1 volume</span></a></li><li><a href="civel.html?d=eca">Criança e Adolescente (ECA)<span>1 volume</span></a></li></ul></section><section class="serie grupo" data-g="publico"><h2>Direito Público</h2><p>10 disciplinas</p><ul><li><a href="civel.html?d=constitucional">Direito Constitucional<span>14 volumes</span></a></li><li><a href="civel.html?d=administrativo">Direito Administrativo<span>5 volumes</span></a></li><li><a href="civel.html?d=tributario">Direito Tributário<span>11 volumes</span></a></li><li><a href="civel.html?d=financeiro">Direito Financeiro<span>4 volumes</span></a></li><li><a href="civel.html?d=economico">Direito Econômico<span>2 volumes</span></a></li><li><a href="civel.html?d=ambiental">Direito Ambiental<span>4 volumes</span></a></li><li><a href="civel.html?d=eleitoral">Direito Eleitoral<span>5 volumes</span></a></li><li><a href="civel.html?d=previdenciario">Direito Previdenciário<span>5 volumes</span></a></li><li><a href="civel.html?d=internacional">Direito Internacional Público e Privado<span>3 volumes</span></a></li><li><a href="civel.html?d=dh">Direitos Humanos<span>4 volumes</span></a></li></ul></section><section class="serie grupo" data-g="penal"><h2>Direito Penal</h2><p>5 disciplinas</p><ul><li><a href="crimes.html?d=geral">Direito Penal — Parte Geral<span>2 volumes</span></a></li><li><a href="crimes.html?d=especie">Direito Penal — crimes em espécie<span>8 volumes</span></a></li><li><a href="crimes.html?d=processo">Processo Penal (ritos e teoria)<span>3 volumes</span></a></li><li><a href="crimes.html?d=execucao">Concurso de crimes e Execução Penal<span>1 volume</span></a></li><li><a href="crimes.html?d=juris">Jurisprudência penal 2025–2026<span>1 volume</span></a></li></ul></section></div><section class="serie series"><h2>Séries completas</h2><a class="tudo" href="civel.html?d=">Cível em Espécie</a><a class="tudo" href="crimes.html?d=">Crimes em Espécie</a></section>
 <section class="dicas"><h3>Como usar</h3><ul>
+<li>Em ⚙ Configurações (no alto desta página, ou em ajustes, no rodapé da barra lateral das séries) você muda as disciplinas de grupo e de ordem e cria disciplinas novas. A disciplina nova abre com uma tabela em branco para você preencher; as de direito penal ficam na série Crimes em Espécie e as demais na Cível em Espécie.</li>
 <li>Na barra lateral, o seletor de disciplina mostra só os volumes escolhidos. O botão ⟨ recolhe a barra para ganhar espaço.</li>
 <li>Canetas (🖍, à direita): seis cores de marca-texto e seis cores de letra, mais a borracha. Você também pode selecionar um trecho e escolher a cor no quadro que aparece. As marcações ficam salvas neste navegador e entram no "baixar meus dados".</li>
 <li>Leitura em voz (🔊 ler, em cada tabela, ou 🔊 no painel das canetas): a voz Faber é instalada uma vez por aparelho (cerca de 60 MB) e depois funciona sem internet. No arquivo baixado e aberto do computador, a Faber também funciona: na primeira leitura, com internet, ela é instalada naquele navegador (cerca de 93 MB, uma vez só).</li>
 <li>Marcações, tabelas estudadas e correções ficam só neste navegador. Use "baixar meus dados" de vez em quando e "carregar meus dados" em outro aparelho.</li>
 <li>Para estudar fora do site, baixe <a href="todas-as-apostilas.html" download="Resumo em Tabelas - Todas as Apostilas.html">o arquivo único com as duas séries</a> (cerca de 11 MB): abre direto no computador, com a página inicial, as disciplinas, as canetas e a leitura em voz.</li></ul></section>
-</main></body></html>
+</main><script>
+/* ================= disciplinas: grupos (privado, público, penal), ordem e disciplinas criadas =================
+   Configuração guardada por série (civ-all-disciplinas e ce-all-disciplinas), para entrar no "baixar meus dados" de cada série. */
+(function(){
+const LS=(()=>{try{return window.localStorage}catch(e){return null}})();
+const SER={civel:{pfx:'civ-all',nome:'Cível em Espécie',arq:'civel.html'},crimes:{pfx:'ce-all',nome:'Crimes em Espécie',arq:'crimes.html'}};
+const GR=[['privado','Direito Privado'],['publico','Direito Público'],['penal','Direito Penal']];
+const BASE=[
+ ['civel','civil','Direito Civil',5,'privado'],['civel','legcivil','Legislação Civil Especial',1,'privado'],['civel','processocivil','Processo Civil',16,'privado'],
+ ['civel','empresarial','Direito Empresarial',4,'privado'],['civel','consumidor','Direito do Consumidor',1,'privado'],['civel','eca','Criança e Adolescente (ECA)',1,'privado'],
+ ['civel','constitucional','Direito Constitucional',14,'publico'],['civel','administrativo','Direito Administrativo',5,'publico'],['civel','tributario','Direito Tributário',11,'publico'],
+ ['civel','financeiro','Direito Financeiro',4,'publico'],['civel','economico','Direito Econômico',2,'publico'],['civel','ambiental','Direito Ambiental',4,'publico'],
+ ['civel','eleitoral','Direito Eleitoral',5,'publico'],['civel','previdenciario','Direito Previdenciário',5,'publico'],['civel','internacional','Direito Internacional Público e Privado',3,'publico'],
+ ['civel','dh','Direitos Humanos',4,'publico'],
+ ['crimes','geral','Direito Penal — Parte Geral',2,'penal'],['crimes','especie','Direito Penal — crimes em espécie',8,'penal'],['crimes','processo','Processo Penal (ritos e teoria)',3,'penal'],
+ ['crimes','execucao','Concurso de crimes e Execução Penal',1,'penal'],['crimes','juris','Jurisprudência penal 2025–2026',1,'penal']];
+const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function ld(s){let c={};try{c=JSON.parse(LS&&LS.getItem(SER[s].pfx+'-disciplinas')||'{}')||{}}catch(e){c={}}
+ if(typeof c!=='object'||Array.isArray(c))c={};c.g=c.g&&typeof c.g==='object'?c.g:{};c.o=c.o&&typeof c.o==='object'?c.o:{};c.x=Array.isArray(c.x)?c.x.filter(d=>d&&d.k&&d.v):[];c.p=+c.p||901;return c;}
+function sv(s,c){try{LS.setItem(SER[s].pfx+'-disciplinas',JSON.stringify(c));return true}catch(e){return false}}
+function todas(){const out=[],cf={civel:ld('civel'),crimes:ld('crimes')};
+ BASE.forEach((b,i)=>{const c=cf[b[0]];out.push({serie:b[0],k:b[1],l:b[2],n:b[3],g:c.g[b[1]]||b[4],o:(b[1] in c.o)?+c.o[b[1]]:i*10,nova:false})});
+ ['civel','crimes'].forEach(s=>cf[s].x.forEach((d,j)=>out.push({serie:s,k:d.k,l:d.l,n:1,g:cf[s].g[d.k]||d.g||(s==='crimes'?'penal':'privado'),o:(d.k in cf[s].o)?+cf[s].o[d.k]:5000+(s==='crimes'?1000:0)+j*10,nova:true,v:d.v})));
+ return out;}
+function porGrupo(){const t=todas();return GR.map(([g,nome])=>({g,nome,itens:t.filter(d=>d.g===g).sort((a,b)=>a.o-b.o)}));}
+const unico=()=>!!document.getElementById('pk-civel');
+function link(d){return unico()?('?s='+d.serie+'&d='+encodeURIComponent(d.k)):(SER[d.serie].arq+'?d='+encodeURIComponent(d.k));}
+function vols(d){return d.nova?'criada por você':(d.n+(d.n>1?' volumes':' volume'));}
+/* ---------- página inicial ---------- */
+function home(){const box=document.getElementById('grupos');if(!box)return;
+ box.innerHTML=porGrupo().map(gr=>'<section class="serie grupo" data-g="'+gr.g+'"><h2>'+gr.nome+'</h2><p>'+gr.itens.length+(gr.itens.length===1?' disciplina':' disciplinas')+'</p><ul>'+
+  (gr.itens.length?gr.itens.map(d=>'<li'+(d.nova?' class="nova"':'')+'><a href="'+esc(link(d))+'">'+esc(d.l)+'<span>'+vols(d)+'</span></a></li>').join(''):'<li class="vazio">Nenhuma disciplina neste grupo. Mova uma em ⚙ Configurações ou crie uma nova.</li>')+'</ul></section>').join('');
+ const b=document.getElementById('rt-cfg');if(b)b.onclick=()=>dialogo();}
+/* ---------- janela de configurações ---------- */
+let SERIE_ATUAL=null,MUDOU=false,ultimaDISC=null;
+function grupoSel(g,attr){return '<select '+attr+'>'+GR.map(([v,n])=>'<option value="'+v+'"'+(v===g?' selected':'')+'>'+n+'</option>').join('')+'</select>';}
+function dialogo(){let o=document.getElementById('rtcfg');
+ if(!o){o=document.createElement('div');o.id='rtcfg';o.innerHTML='<div class="rc-box" role="dialog" aria-modal="true" aria-label="Configurações"><div class="rc-top"><h3>⚙ Configurações</h3><button type="button" class="rc-x" title="Fechar (Esc)">×</button></div>'+
+  '<div class="rc-corpo"><section><h4>Nova disciplina</h4><div class="rc-nova"><input id="rc-nome" type="text" maxlength="80" placeholder="Nome (ex.: Direito Agrário)">'+grupoSel('publico','id="rc-grupo"')+'<button type="button" id="rc-criar" class="rc-pri">Criar</button></div>'+
+  '<p class="rc-dica">A disciplina nova abre com uma tabela inicial em branco (Tema e Explicação). Para preencher, entre em ✎ editar; para acrescentar tabelas e mapas, use Inserir › Tabela nova ou Mapa mental novo. As do grupo Direito Penal ficam na série Crimes em Espécie; as demais, na série Cível em Espécie.</p></section>'+
+  '<section><h4>Grupos e ordem das disciplinas</h4><div id="rc-lista"></div><button type="button" id="rc-padrao" class="rc-sec">Restaurar os grupos e a ordem originais</button></section></div>'+
+  '<div class="rc-rod"><span id="rc-st"></span><button type="button" class="rc-pri rc-ok">Concluir</button></div></div>';
+  document.body.appendChild(o);
+  o.addEventListener('mousedown',e=>{if(e.target===o)fecha()});o.querySelector('.rc-x').onclick=fecha;o.querySelector('.rc-ok').onclick=fecha;
+  o.querySelector('#rc-criar').onclick=cria;o.querySelector('#rc-nome').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();cria()}});
+  o.querySelector('#rc-padrao').onclick=()=>{if(!confirm('Voltar os grupos e a ordem das disciplinas ao original? As disciplinas criadas por você continuam.'))return;
+   ['civel','crimes'].forEach(s=>{const c=ld(s);c.g={};c.o={};sv(s,c)});MUDOU=true;lista();home();st('Grupos e ordem originais restaurados.')};
+  o.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();fecha()}});
+  o.querySelector('#rc-lista').addEventListener('change',muda);o.querySelector('#rc-lista').addEventListener('click',clica);}
+ o.classList.add('on');document.documentElement.classList.add('rc-aberto');MUDOU=false;lista();st('');setTimeout(()=>{const n=o.querySelector('#rc-nome');if(n)n.focus()},50);}
+function st(t,tipo){const s=document.getElementById('rc-st');if(s){s.textContent=t||'';s.className=tipo||''}}
+function lista(){const box=document.getElementById('rc-lista');if(!box)return;
+ box.innerHTML=porGrupo().map(gr=>'<div class="rc-grp"><h5>'+gr.nome+'</h5>'+(gr.itens.length?gr.itens.map((d,i)=>'<div class="rc-item'+(d.nova?' nova':'')+'" data-s="'+d.serie+'" data-k="'+esc(d.k)+'">'+
+  (d.nova?'<input class="rc-ren" type="text" maxlength="80" value="'+esc(d.l)+'" title="Nome da disciplina (clique para mudar)">':'<span class="rc-n">'+esc(d.l)+'</span>')+
+  '<small>'+(d.serie==='crimes'?'Crimes':'Cível')+'</small>'+grupoSel(d.g,'class="rc-g" title="Grupo"')+
+  '<button type="button" class="rc-up" title="Subir"'+(i===0?' disabled':'')+'>↑</button><button type="button" class="rc-dn" title="Descer"'+(i===gr.itens.length-1?' disabled':'')+'>↓</button>'+
+  (d.nova?'<button type="button" class="rc-del" title="Excluir a disciplina e o que foi feito nela">Excluir</button>':'')+'</div>').join(''):'<p class="rc-vazio">Nenhuma disciplina.</p>')+'</div>').join('');}
+function acha(el){const it=el.closest('.rc-item');return it?{s:it.dataset.s,k:it.dataset.k,it}:null;}
+function grava(d,campo,val){const c=ld(d.serie);if(campo==='g'){c.g[d.k]=val;const x=c.x.find(y=>y.k===d.k);if(x)x.g=val}else if(campo==='o')c.o[d.k]=val;sv(d.serie,c);}
+function muda(e){const a=acha(e.target);if(!a)return;const d=todas().find(x=>x.serie===a.s&&x.k===a.k);if(!d)return;
+ if(e.target.classList.contains('rc-g')){const g=e.target.value;const max=Math.max(-1,...todas().filter(x=>x.g===g).map(x=>x.o));grava(d,'g',g);grava(d,'o',max+10);MUDOU=true;lista();home();st('“'+d.l+'” agora em '+GR.find(x=>x[0]===g)[1]+'.','ok');}
+ else if(e.target.classList.contains('rc-ren')){const nome=e.target.value.trim().replace(/\s+/g,' ');if(!nome){e.target.value=d.l;st('O nome não pode ficar em branco.','aviso');return}
+  const c=ld(a.s);const x=c.x.find(y=>y.k===a.k);if(x){x.l=nome;sv(a.s,c)}MUDOU=true;home();st('Nome alterado.','ok');}}
+function clica(e){const b=e.target.closest('button');if(!b)return;const a=acha(b);if(!a)return;const t=todas();const d=t.find(x=>x.serie===a.s&&x.k===a.k);if(!d)return;
+ if(b.classList.contains('rc-up')||b.classList.contains('rc-dn')){const gr=t.filter(x=>x.g===d.g).sort((p,q)=>p.o-q.o);const i=gr.indexOf(d),j=i+(b.classList.contains('rc-up')?-1:1);if(j<0||j>=gr.length)return;
+  [gr[i],gr[j]]=[gr[j],gr[i]];gr.forEach((x,n)=>grava(x,'o',n*10));MUDOU=true;lista();home();const nb=document.querySelector('#rc-lista .rc-item[data-s="'+a.s+'"][data-k="'+a.k+'"] .'+(b.classList.contains('rc-up')?'rc-up':'rc-dn'));if(nb&&!nb.disabled)nb.focus();return}
+ if(b.classList.contains('rc-del')){if(!confirm('Excluir a disciplina “'+d.l+'” e tudo o que foi feito nela (tabelas, mapas, correções e marcações)? Não dá para desfazer; se quiser guardar, baixe antes os seus dados.'))return;
+  const c=ld(a.s);const x=c.x.find(y=>y.k===a.k);c.x=c.x.filter(y=>y.k!==a.k);delete c.g[a.k];delete c.o[a.k];sv(a.s,c);if(x)apagaDados(a.s,x.v);MUDOU=true;
+  if(SERIE_ATUAL===a.s){st('Disciplina excluída. Recarregando a página…','ok');setTimeout(()=>{location.href=location.pathname+location.search.replace(/([?&])d=[^&]*/,'$1d=')},500);return}
+  lista();home();st('Disciplina excluída.','ok');}}
+function cria(){const n=document.getElementById('rc-nome'),g=document.getElementById('rc-grupo').value;const nome=n.value.trim().replace(/\s+/g,' ');
+ if(!nome){st('Escreva o nome da disciplina.','aviso');n.focus();return}
+ if(todas().some(d=>d.l.toLowerCase()===nome.toLowerCase())){st('Já existe uma disciplina com esse nome.','aviso');n.focus();return}
+ const s=g==='penal'?'crimes':'civel';const c=ld(s);const v=c.p;c.p=v+1;const k='u'+v;c.x.push({k,l:nome,g,v});
+ const max=Math.max(-1,...todas().filter(x=>x.g===g).map(x=>x.o));c.o[k]=max+10;if(!sv(s,c)){st('Não foi possível salvar no navegador.','erro');return}
+ n.value='';MUDOU=true;lista();home();
+ if(SERIE_ATUAL===s){st('Disciplina criada. Abrindo…','ok');setTimeout(()=>{location.href=location.pathname+'?'+(unico()||new URLSearchParams(location.search).get('s')?'s='+s+'&':'')+'d='+k},400);return}
+ if(SERIE_ATUAL){st('Disciplina criada na série '+SER[s].nome+'. Abra-a pela página inicial.','ok');return}
+ const lk=document.querySelector('#grupos a[href="'+link({serie:s,k}).replace(/"/g,'\\"')+'"]');st('Disciplina “'+nome+'” criada em '+GR.find(x=>x[0]===g)[1]+'.','ok');if(lk)lk.closest('li').classList.add('recente');}
+function fecha(){const o=document.getElementById('rtcfg');if(!o)return;const ren=o.querySelector('.rc-ren:focus');if(ren)ren.blur();o.classList.remove('on');document.documentElement.classList.remove('rc-aberto');
+ if(SERIE_ATUAL&&MUDOU)refazSelect();}
+function apagaDados(s,v){const P=SER[s].pfx,SK=P+'-edits';const pre=k=>String(k).startsWith('vol'+v+':')||String(k).startsWith('v'+v+'-');
+ const J=(k,d)=>{try{const x=JSON.parse(LS.getItem(k)||d);return x==null?JSON.parse(d):x}catch(e){return JSON.parse(d)}};const W=(k,x)=>{try{LS.setItem(k,JSON.stringify(x))}catch(e){}};
+ let adds=J(SK+'-adds','[]');const fora=new Set();let mud=true;
+ while(mud){mud=false;adds.forEach(a=>{if(fora.has(a.id))return;const af=a.after||'';const m=af.match(/^add:([^:]+):/);if(pre(af)||(m&&fora.has(m[1]))){fora.add(a.id);mud=true}})}
+ const doAdd=(k,rx)=>{const m=String(k).match(rx);return !!(m&&fora.has(m[1]))};
+ W(SK+'-adds',adds.filter(a=>!fora.has(a.id)));
+ const ed=J(SK,'{}');Object.keys(ed).forEach(k=>{if(pre(k)||doAdd(k,/^add:([^:]+):/))delete ed[k]});W(SK,ed);
+ const tb=J(SK+'-tabs','{}');Object.keys(tb).forEach(k=>{if(pre(k)||doAdd(k,/^add-([^:]+):/))delete tb[k]});W(SK+'-tabs',tb);
+ const mp=J(SK+'-mapas','{}');Object.keys(mp).forEach(k=>{if(pre(k)||doAdd(k,/^add-(.+)$/))delete mp[k]});W(SK+'-mapas',mp);
+ W(SK+'-hide',J(SK+'-hide','[]').filter(k=>!(pre(k)||doAdd(k,/^add:([^:]+):/))));
+ const hl=J(P+'-hl','{}');Object.keys(hl).forEach(k=>{if(k==='vol'+v||k.startsWith('v'+v+'-')||doAdd(k,/^add-(.+)$/))delete hl[k]});W(P+'-hl',hl);}
+/* ---------- páginas das séries ---------- */
+function serie(s){SERIE_ATUAL=s;const c=ld(s);const main=document.querySelector('main');
+ if(main)c.x.forEach(d=>{const v=d.v;if(document.getElementById('vol'+v))return;const t=document.createElement('template');
+  t.innerHTML='<section class="volume" id="vol'+v+'"><h1 class="voltit">'+esc(d.l)+' · disciplina criada por você</h1></section>'+
+  '<header class="capa" id="v'+v+'-capa"><h1>'+esc(d.l)+'</h1><p class="sub">Disciplina criada por você. Para preencher, entre em ✎ editar e clique nas células; para acrescentar tabelas e mapas, use Inserir › Tabela nova ou Mapa mental novo.</p></header>'+
+  '<article class="tbl" id="v'+v+'-inicio" data-vol="'+v+'" data-leis=""><div class="ttl"><span class="vtag">Nova</span><h3>Primeira tabela</h3><label class="study"><input type="checkbox" data-study="v'+v+'-inicio"> estudado</label></div>'+
+  '<div class="scroll"><table><colgroup><col style="width:28.00%"><col style="width:72.00%"></colgroup><thead><tr><th><p>Tema</p></th><th><p>Explicação</p></th></tr></thead><tbody>'+
+  '<tr><td class="lbl"><p></p></td><td><p></p></td></tr>'.repeat(4)+'</tbody></table></div></article>';main.appendChild(t.content);});
+ window.__RTDISC=c.x.map(d=>({k:d.k,l:d.l,v:[d.v],nova:true}));
+ window.__RTDSEL=function(DISC){ultimaDISC=DISC;return opcoes(DISC)};
+ window.__RTNAV=function(){const nv=document.getElementById('navvol');if(!nv)return;ld(s).x.forEach(d=>{const v=d.v;const vol=document.getElementById('vol'+v);if(!vol||nv.querySelector('a[href="#v'+v+'-capa"]'))return;
+  const arts=[];let el=vol.nextElementSibling;while(el&&!el.classList.contains('volume')){if(el.matches('article.tbl[id]'))arts.push(el);el=el.nextElementSibling}
+  const det=document.createElement('details');det.className='vol';det.innerHTML='<summary>'+esc(d.l)+' <small class="nova">· criada por você</small></summary><ul><li class="ch"><a href="#v'+v+'-capa" class="chlink">'+esc(d.l)+'</a><ul>'+
+   arts.map(a=>{const h=a.querySelector('.ttl h3');const tt=(h&&h.textContent.trim())||(a.classList.contains('diag')?'Mapa mental sem título':'Tabela sem título');return '<li><a href="#'+a.id+'" data-target="'+a.id+'">'+esc(tt)+'</a></li>'}).join('')+'</ul></li></ul>';nv.appendChild(det);});};
+ const b=document.getElementById('sd-disc');if(b)b.onclick=()=>dialogo();}
+function opcoes(DISC){const t=todas().filter(d=>d.serie===SERIE_ATUAL);const info={};t.forEach(d=>info[d.k]=d);
+ const opt=d=>'<option value="'+esc(d.k)+'">'+esc(info[d.k]?info[d.k].l:d.l)+' ('+(d.nova||(info[d.k]&&info[d.k].nova)?'criada por você':d.v.length+(d.v.length>1?' volumes':' volume'))+')</option>';
+ let h='<option value="">Todas as disciplinas</option>';
+ GR.forEach(([g,nome])=>{const ds=DISC.filter(d=>info[d.k]&&info[d.k].g===g).sort((a,b)=>info[a.k].o-info[b.k].o);if(ds.length)h+='<optgroup label="'+nome+'">'+ds.map(opt).join('')+'</optgroup>'});
+ DISC.filter(d=>!info[d.k]).forEach(d=>{h+=opt(d)});return h;}
+function refazSelect(){const sd=document.getElementById('seldisc');if(!sd||!ultimaDISC)return;const v=sd.value;
+ const c=ld(SERIE_ATUAL);ultimaDISC.forEach(d=>{const x=c.x.find(y=>y.k===d.k);if(x)d.l=x.l});sd.innerHTML=opcoes(ultimaDISC);sd.value=v;}
+window.RTD={home,serie,dialogo,todas,GR};
+})();
+RTD.home();
+</script>
+</body></html>
