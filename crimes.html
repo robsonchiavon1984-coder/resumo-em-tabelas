@@ -207,6 +207,9 @@ html:has(body.editing){scroll-padding-top:calc(var(--edh,96px) + 20px)}
 .edconf small{font-size:10.5px;color:var(--muted)}
 #edbar .edrow button.mini{min-width:32px;width:32px}
 #edbar .edrow button.mini .ic{font-size:18px}
+#edbar #ed-ng .ic{font-weight:bold!important}
+/* negrito digitado na edição (a regra geral das apostilas deixa b e strong sem negrito) */
+main b,main strong{font-weight:bold}
 .edrod{display:flex;align-items:center;gap:8px;margin-top:3px;padding:4px 0 5px;border-top:1px solid var(--line)}
 #ed-ctx{flex:1;min-width:0;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .edrod button{flex:0 0 auto;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer}
@@ -450,9 +453,9 @@ html:has(body.editing){scroll-padding-top:calc(var(--edh,96px) + 30px)}
 article.added .ttl h3{color:#fff}
 
 /* ===== mapas mentais: botão, ramos recolhidos e editor ===== */
-.ttl button.me-abre{display:none;margin-left:auto;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:2px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.ttl button.me-abre{display:inline-block;margin-left:auto;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:2px 11px;font:inherit;font-size:12.5px;cursor:pointer}
 .ttl button.me-abre+button.zoom{margin-left:6px}
-body.editing .ttl button.me-abre{display:inline-block}
+body:not(.editing) .ttl button.me-abre{opacity:.75}body:not(.editing) .ttl button.me-abre:hover{opacity:1}
 body.editing main article.diag .dwrap{cursor:pointer;outline:1px dashed rgba(181,101,29,.55);outline-offset:-3px}
 body.editing main article.diag .dwrap:hover{outline:2px solid #b5651d}
 article.diag.added .ttl h3:empty::before{content:'Novo mapa mental (clique para dar título)';opacity:.6}
@@ -518,6 +521,7 @@ html.me-aberto,html.me-aberto body{overflow:hidden}
 @media (max-width:980px){.me-box{inset:6px;border-radius:16px}.me-rod{flex-wrap:wrap}#me-st{flex-basis:100%}.me-top{flex-wrap:nowrap;overflow-x:auto}.me-tt{display:none}
  .me-corpo{flex-direction:column}.me-lado{width:auto;max-height:42vh;border-left:0;border-top:1px solid var(--gl-linha,#cfd8df)}#mapa-ed .me-grp button{min-width:50px}}
 @media print{#mapa-ed,.ttl button.me-abre{display:none!important}}
+.me-neg{display:flex;gap:14px;margin:-2px 0 8px}.me-neg label.chk{margin:0}
 
 /* ===== configurações: disciplinas, grupos e ordem ===== */
 html.rc-aberto,html.rc-aberto body{overflow:hidden}
@@ -15954,6 +15958,7 @@ document.getElementById('totop').onclick=()=>window.scrollTo({top:0});
  <div class="edrow">
   <div class="edtag"><b>✎ Edição</b><small id="edcount"></small></div>
   <div class="edgrp"><div class="edbtns">
+   <button id="ed-ng" class="mini" data-q="campo" title="Negrito no trecho selecionado (Ctrl+B)"><i class="ic" style="font-style:normal;font-weight:bold">N</i></button>
    <button id="ed-it" class="mini" data-q="campo" title="Itálico no trecho selecionado (Ctrl+I)"><i class="ic" style="font-style:italic;font-family:Georgia,serif">I</i></button>
    <button id="ed-un" class="mini" data-q="campo" title="Sublinhado no trecho selecionado (Ctrl+U)"><i class="ic" style="text-decoration:underline">U</i></button>
    <button id="ed-clr" class="mini" data-q="campo" title="Limpar a formatação do trecho selecionado"><i class="ic">T̸</i></button>
@@ -16083,6 +16088,7 @@ document.getElementById('totop').onclick=()=>window.scrollTo({top:0});
     <label>Título<textarea id="me-tit" rows="2" placeholder="título do nó (cada linha é uma linha no mapa)"></textarea></label>
     <label>Texto<textarea id="me-txt" rows="3" placeholder="explicação, em letra menor"></textarea></label>
     <label>Base legal<textarea id="me-base" rows="1" placeholder="sai em itálico (ex.: art. 1.015 do CPC)"></textarea></label>
+    <div class="me-neg"><label class="chk"><input type="checkbox" id="me-ntit"> título em negrito</label><label class="chk"><input type="checkbox" id="me-ntxt"> texto em negrito</label></div>
     <div class="me-rot">Estilo</div><div id="me-estilos" class="me-estilos"></div>
     <div class="me-cores"><label>Fundo<input type="color" id="me-fundo"></label><label>Borda<input type="color" id="me-borda"></label><label>Título<input type="color" id="me-ctit"></label><label>Texto<input type="color" id="me-ctxt"></label></div>
     <label>Forma<select id="me-forma"><option value="rbox">caixa arredondada</option><option value="box">retângulo</option><option value="nota">nota (observação)</option><option value="losango">losango</option><option value="elipse">elipse</option></select></label>
@@ -16285,6 +16291,10 @@ document.addEventListener('paste',e=>{const el=editavel(e.target);if(!el||!edita
 document.addEventListener('click',e=>{if(!editando())return;const a=e.target.closest&&e.target.closest('a');if(a&&editavel(a)&&!e.ctrlKey&&!e.metaKey)e.preventDefault();},true);
 let last=null;
 document.addEventListener('focusin',e=>{const el=editavel(e.target);if(el){last=el;estado();ctx()}});
+/* títulos são de uma linha só: Enter não cria parágrafo dentro deles (Shift+Enter quebra a linha) */
+const UMALINHA='.ttl h3, .voltit, header.capa h1, section.chapter h2, header.capa p.sub, section.chapter p.sub';
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!editando()||e.isComposing)return;const el=editavel(e.target);if(!el||!el.matches(UMALINHA))return;
+ e.preventDefault();if(e.shiftKey)document.execCommand('insertLineBreak');});
 function reg(el,k){el.dataset.ek=k;if(!(k in ORIG))ORIG[k]='';els.push(el);if(k in EDITS){el.innerHTML=EDITS[k];el.classList.add('edited')}
  if(editando())el.setAttribute('contenteditable','true');}
 function byKey(k){return document.querySelector('[data-ek="'+CSS.escape(k)+'"]');}
@@ -16321,7 +16331,9 @@ function snapHTML(tb){const c=tb.cloneNode(true);c.querySelectorAll('mark').forE
  c.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
  c.querySelectorAll('.conf,.atual,.csel,.edited').forEach(e=>e.classList.remove('conf','atual','csel','edited'));
  c.querySelectorAll('[class=""]').forEach(e=>e.removeAttribute('class'));return c.outerHTML;}
-function snapSalva(tb){if(TROCA||!tb||!document.body.contains(tb)||!tb.hasAttribute('data-snap'))return;const k=chaveTab(tb);if(!k)return;TABS[k]=snapHTML(tb);saveTabs();count();}
+function snapSalva(tb){if(TROCA||!tb||!document.body.contains(tb)||!tb.hasAttribute('data-snap'))return;const k=chaveTab(tb);if(!k)return;const h=snapHTML(tb);
+ if(TABS[k]!==h)UNDO.forEach(u=>{if(u.k===k)u.texto=true});/* texto digitado depois da mudança de estrutura: o Desfazer avisa antes */
+ TABS[k]=h;saveTabs();count();}
 /* tira do registro de campos o que pertencia à tabela (vai tudo para a cópia da tabela); devolve o que tirou, para o Desfazer */
 function absorve(tb){const rec={edits:{},adds:[],after:[],hide:[]};const art=tb.closest('article');const h=art&&art.querySelector('.ttl h3[data-ek]');
  const ks=new Set([...tb.querySelectorAll('[data-ek]')].map(e=>e.dataset.ek));
@@ -16477,7 +16489,9 @@ function opTab(nome,fn,celRef){const cel=celRef||celAtual();if(!cel){aviso('Cliq
  confTabela(novo);
  const foco=x.foco&&novo.contains(x.foco)?x.foco:(novo.contains(c2)?c2:novo.querySelector('td,th'));
  focaCel(foco);count();estado();ctx();aviso(nome+'. Se não era isso, use “Desfazer”.','ok');return true;}
-function desfazer(){const u=UNDO.pop();if(!u){aviso('Não há mudança de estrutura para desfazer.');estado();return}
+function desfazer(){const u=UNDO[UNDO.length-1];if(!u){aviso('Não há mudança de estrutura para desfazer.');estado();return}
+ if(u.texto&&!confirm('Depois desta mudança de estrutura (“'+u.nome.toLowerCase()+'”) você digitou texto nesta tabela. Desfazê-la também desfaz esse texto. Continuar?'))return;
+ UNDO.pop();
  const cur=tabDaChave(u.k);if(!cur){aviso('A tabela dessa mudança não está mais na página.');estado();return}
  clearTimeout(tmr);fechaPops();limpaSel();soltaFoco(cur);let alvo;
  if(u.prev.snap){const novo=deHTML(u.prev.snap);if(!novo){aviso('Não foi possível desfazer.','erro');return}
@@ -16590,7 +16604,15 @@ function ctx(){const c=$('ed-ctx');if(!c)return;clearTimeout(avisoT);c.className
  c.textContent=tipo+pos+': '+((k&&LABEL[k])||rotulo(last))+(k&&k in EDITS?' · corrigido':'')+est+(last.closest('.rmv')?' · excluído':'');}
 
 /* ---------- texto ---------- */
-function cmd(c){if(!campoOk()){aviso('Clique antes no campo e selecione o trecho.');return}document.execCommand(c,false,null);salva(last);}
+/* no iPad, tocar num botão pode tirar a seleção do campo: ela é devolvida antes de aplicar o formato */
+function devolveSelecao(){if(!campoOk())return false;const s=window.getSelection();
+ if(s.rangeCount&&last.contains(s.getRangeAt(0).commonAncestorContainer))return true;
+ if(savedRange&&last.contains(savedRange.commonAncestorContainer)){try{last.focus({preventScroll:true})}catch(e){last.focus()}s.removeAllRanges();s.addRange(savedRange);return true}
+ return false;}
+function cmd(c){if(!campoOk()){aviso('Clique antes no campo e selecione o trecho.');return}
+ if(!devolveSelecao()){aviso('Selecione, dentro do campo, o trecho a formatar.');return}
+ document.execCommand('styleWithCSS',false,false);document.execCommand(c,false,null);clearTimeout(tmr);salva(last);ctx();}
+$('ed-ng').onclick=()=>cmd('bold');
 $('ed-it').onclick=()=>cmd('italic');
 $('ed-un').onclick=()=>cmd('underline');
 $('ed-clr').onclick=()=>cmd('removeFormat');
@@ -16746,9 +16768,9 @@ function lerSVG(svg){const nos=[],lig=[],cx={};
    if(sh.tagName==='ellipse')n.forma='elipse';
    else if(sh.tagName==='polygon'){if(g.querySelector(':scope>polyline'))n.forma='nota';else{const v=numeros(sh.getAttribute('points'));const xs=new Set(),ys=new Set();for(let k=0;k+1<v.length;k+=2){xs.add(Math.round(v[k]));ys.add(Math.round(v[k+1]))}n.forma=(xs.size<=2&&ys.size<=2)?'box':'losango'}}
    cx[id]=caixaDe(sh);}
-  const ts=[...g.querySelectorAll('text')].map(t=>({t:t.textContent,s:parseFloat(t.getAttribute('font-size'))||10,it:(t.getAttribute('font-style')||'')==='italic',c:hex(t.getAttribute('fill'))||'#000000'}));
+  const ts=[...g.querySelectorAll('text')].map(t=>({t:t.textContent,s:parseFloat(t.getAttribute('font-size'))||10,it:(t.getAttribute('font-style')||'')==='italic',b:/bold|[6-9]00/.test(t.getAttribute('font-weight')||''),c:hex(t.getAttribute('fill'))||'#000000'}));
   const mx=ts.length?Math.max(...ts.map(x=>x.s)):11;
-  ts.forEach(x=>{if(x.it){n.base.push(x.t);n.cbase=x.c}else if(x.s>=mx-0.01){n.tit.push(x.t);n.ctit=x.c}else{n.txt.push(x.t);n.ctxt=x.c}});
+  ts.forEach(x=>{if(x.it){n.base.push(x.t);n.cbase=x.c}else if(x.s>=mx-0.01){n.tit.push(x.t);n.ctit=x.c;if(x.b)n.ntit=true}else{n.txt.push(x.t);n.ctxt=x.c;if(x.b)n.ntxt=true}});
   if(!n.tit.length&&n.txt.length){n.tit=n.txt;n.txt=[];n.ctit=n.ctxt}
   nos.push(n);});
  svg.querySelectorAll('g.edge').forEach(g=>{const t=((g.querySelector(':scope>title')||{}).textContent||'');let k=t.indexOf('->'),sep=2;if(k<0){k=t.indexOf('--')}if(k<0)return;
@@ -16772,16 +16794,17 @@ function desc(m,id){const s=new Set();const p=[id];while(p.length){const x=p.pop
 function filhos(m,id){return m.lig.filter(e=>e.de===id).map(e=>e.para);}
 function pai(m,id){const e=m.lig.find(x=>x.para===id);return e?e.de:null;}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function quebra(ls,max){const out=[];(ls||[]).forEach(l=>{l=String(l).replace(/\s+$/,'');if(l.length<=max){out.push(l);return}let cur='';
+function quebra(ls,max){const out=[];(ls||[]).forEach(l=>{l=String(l).replace(/\s+$/,'');if(!l.trim())return;if(l.length<=max){out.push(l);return}let cur='';
  l.split(/\s+/).forEach(w=>{if(!cur)cur=w;else if((cur+' '+w).length<=max)cur+=' '+w;else{out.push(cur);cur=w}});if(cur)out.push(cur)});return out;}
-function largura(t,pt,it){tela0.font=(it?'italic ':'')+pt+'px '+FONTE;return tela0.measureText(t).width;}
+function largura(t,pt,it,ng){tela0.font=(it?'italic ':'')+(ng?'bold ':'')+pt+'px '+FONTE;return tela0.measureText(t).width;}
 const ESP={compacto:[0.18,0.28],normal:[0.3,0.38],amplo:[0.5,0.6]};
 function dotDe(m,op){op=op||{};const vis=visiveis(m);const q=s=>'"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'"';const [ns,rs]=ESP[m.esp]||ESP.normal;
  let d='digraph M {\ngraph [rankdir='+(m.dir==='LR'?'LR':'TB')+', nodesep='+ns+', ranksep='+rs+', pad=0.12, bgcolor="white", ordering=out, fontname="'+FONTE+'"];\n'+
   'node [fontname="'+FONTE+'", fontsize=11, penwidth=1.2, margin="0.12,0.055"];\nedge [fontname="'+FONTE+'", fontsize=9.5, penwidth=1.1, arrowsize=0.7];\n';
  m.nos.forEach(n=>{if(!vis.has(n.id))return;const ls=[];let w=0;
-  quebra(n.tit,34).forEach(l=>{ls.push('<FONT POINT-SIZE="11" COLOR="'+(n.ctit||'#1b2a38')+'">'+esc(l)+'</FONT>');w=Math.max(w,largura(l,11))});
-  quebra(n.txt,46).forEach(l=>{ls.push('<FONT POINT-SIZE="9" COLOR="'+(n.ctxt||'#3d5566')+'">'+esc(l)+'</FONT>');w=Math.max(w,largura(l,9))});
+  const B=(t,ng)=>ng?'<B>'+t+'</B>':t;
+  quebra(n.tit,34).forEach(l=>{ls.push('<FONT POINT-SIZE="11" COLOR="'+(n.ctit||'#1b2a38')+'">'+B(esc(l),n.ntit)+'</FONT>');w=Math.max(w,largura(l,11,false,n.ntit))});
+  quebra(n.txt,46).forEach(l=>{ls.push('<FONT POINT-SIZE="9" COLOR="'+(n.ctxt||'#3d5566')+'">'+B(esc(l),n.ntxt)+'</FONT>');w=Math.max(w,largura(l,9,false,n.ntxt))});
   quebra(n.base,46).forEach(l=>{ls.push('<FONT POINT-SIZE="9" COLOR="'+(n.cbase||'#2e6f73')+'"><I>'+esc(l)+'</I></FONT>');w=Math.max(w,largura(l,9,true))});
   if(n.rec){const k=[...desc(m,n.id)].filter(x=>!vis.has(x)).length;if(k){const t='▸ mais '+k+' '+(k===1?'ramo':'ramos');ls.push('<FONT POINT-SIZE="8.5" COLOR="#2f5b8c">'+esc(t)+'</FONT>');w=Math.max(w,largura(t,8.5))}}
   if(!ls.length){ls.push('<FONT POINT-SIZE="11"> </FONT>');w=30}
@@ -16842,17 +16865,17 @@ const MEo=$('mapa-ed');const tela=$('me-tela');
 function meAviso(t,tipo){const s=$('me-st');s.textContent=t||'';s.className=tipo||'';}
 function guarda(){ME.hist.push(JSON.stringify(ME.m));if(ME.hist.length>120)ME.hist.shift();ME.fut=[];ME.sujo=true;botoesME();}
 let rdT=null;function redesenha(rapido){clearTimeout(rdT);rdT=setTimeout(desenhaME,rapido?0:180);}
-async function desenhaME(){let svg;try{svg=await gera(ME.m,tituloMapa(ME.art))}catch(e){console.error(e);meAviso('Não foi possível desenhar o mapa: '+e.message,'erro');return}
+async function desenhaME(){if(!ME.m)return;let svg;try{svg=await gera(ME.m,tituloMapa(ME.art))}catch(e){console.error(e);meAviso('Não foi possível desenhar o mapa: '+e.message,'erro');return}
  svg.querySelectorAll('g.edge').forEach(g=>{const p=g.querySelector(':scope>path');if(p){const h=p.cloneNode();h.setAttribute('class','me-hit');h.setAttribute('stroke','transparent');h.setAttribute('stroke-width','12');h.removeAttribute('stroke-dasharray');g.insertBefore(h,p)}});
  ME.svg=svg;tela.replaceChildren(svg);aplicaZoom();marcaSelME();}
 function aplicaZoom(){const s=ME.svg;if(!s)return;const w=parseFloat(s.getAttribute('width')),h=parseFloat(s.getAttribute('height'));
  s.style.width=(w*1.3333*ME.zoom)+'px';s.style.height=(h*1.3333*ME.zoom)+'px';$('me-zv').textContent=Math.round(ME.zoom*100)+'%';}
 function ajusta(){const s=ME.svg;if(!s)return;const w=parseFloat(s.getAttribute('width'))*1.3333,h=parseFloat(s.getAttribute('height'))*1.3333;
  const r=tela.getBoundingClientRect();ME.zoom=Math.max(0.3,Math.min(1.6,Math.min((r.width-30)/w,(r.height-30)/h)));aplicaZoom();}
-function marcaSelME(){ME.digitando=false;if(!ME.svg)return;ME.svg.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));
+function marcaSelME(){if(!ME.svg)return;ME.svg.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));
  if(ME.sel){const g=[...ME.svg.querySelectorAll('g.node')].find(x=>x.dataset.no===ME.sel);if(g)g.classList.add('sel')}
  if(ME.selE){const g=[...ME.svg.querySelectorAll('g.edge')].find(x=>x.dataset.de===ME.selE.de&&x.dataset.para===ME.selE.para);if(g)g.classList.add('sel')}
- painel();botoesME();}
+ painel(!ME.daDigitacao);ME.daDigitacao=false;botoesME();}
 function noSel(){return ME.sel?ME.m.nos.find(n=>n.id===ME.sel):null;}
 function ligSel(){return ME.selE?ME.m.lig.find(e=>e.de===ME.selE.de&&e.para===ME.selE.para):null;}
 function novoIdNo(){let i=ME.m.nos.length+1;while(ME.m.nos.some(n=>n.id==='n'+i))i++;return 'n'+i;}
@@ -16862,18 +16885,20 @@ function addNo(paiId,titulo){const p=paiId?ME.m.nos.find(n=>n.id===paiId):null;c
  if(p){const e0=ME.m.lig.find(e=>e.para===paiId);ME.m.lig.push({de:paiId,para:n.id,cor:e0?e0.cor:'#5f7a8c',trac:false,rot:[],crot:e0?e0.crot:'#3d5566'});if(p.rec)p.rec=false;}
  return n;}
 function opME(fn,msg){if(!ME.m)return;const antes=JSON.stringify(ME.m);const r=fn();if(r===false){return}if(typeof r==='string'){meAviso(r,'aviso');return}
- ME.hist.push(antes);if(ME.hist.length>120)ME.hist.shift();ME.fut=[];ME.sujo=true;if(msg)meAviso(msg,'ok');redesenha(true);}
+ ME.hist.push(antes);if(ME.hist.length>120)ME.hist.shift();ME.fut=[];ME.sujo=true;ME.daDigitacao=false;ME.digitando=false;if(msg)meAviso(msg,'ok');redesenha(true);}
 const MEA={
- filho:()=>{if(!noSel()){meAviso('Clique antes no nó que vai receber o ramo.','aviso');return}opME(()=>{const n=addNo(ME.sel);ME.sel=n.id;ME.selE=null},'Ramo criado. Escreva o título ao lado.');focoTit();},
+ filho:()=>{if(!noSel()){meAviso('Clique antes no nó que vai receber o ramo.','aviso');return}opME(()=>{const n=addNo(ME.sel);ME.sel=n.id;ME.selE=null},'Ramo criado. Escreva o título ao lado.');focoTit(true);},
  irmao:()=>{const s=noSel();if(!s){meAviso('Clique antes num nó.','aviso');return}const p=pai(ME.m,s.id);
-  opME(()=>{const n=addNo(p);if(!p){/* sem nó acima: nova raiz */}else{const i=ME.m.lig.findIndex(e=>e.de===p&&e.para===s.id),j=ME.m.lig.findIndex(e=>e.de===p&&e.para===n.id);if(i>=0&&j>=0){const e=ME.m.lig.splice(j,1)[0];ME.m.lig.splice(i+1,0,e)}}ME.sel=n.id;ME.selE=null},'Ramo criado ao lado.');focoTit();},
- acima:()=>{const s=noSel();if(!s){meAviso('Clique antes num nó.','aviso');return}opME(()=>{const p=pai(ME.m,s.id);const n=addNo(p,'Novo nível');
-  if(p){const e=ME.m.lig.find(x=>x.de===p&&x.para===s.id);ME.m.lig=ME.m.lig.filter(x=>x!==e);const j=ME.m.lig.findIndex(x=>x.de===p&&x.para===n.id);const ej=ME.m.lig[j];ej.trac=e.trac;ej.rot=e.rot;ej.cor=e.cor;ej.crot=e.crot}
-  ME.m.lig.push({de:n.id,para:s.id,cor:'#5f7a8c',trac:false,rot:[],crot:'#3d5566'});ME.sel=n.id;},'Nível intermediário criado acima do nó.');focoTit();},
+  opME(()=>{const n=addNo(p);if(!p){/* sem nó acima: nova raiz */}else{const i=ME.m.lig.findIndex(e=>e.de===p&&e.para===s.id),j=ME.m.lig.findIndex(e=>e.de===p&&e.para===n.id);if(i>=0&&j>=0){const e=ME.m.lig.splice(j,1)[0];ME.m.lig.splice(i+1,0,e)}}ME.sel=n.id;ME.selE=null},'Ramo criado ao lado.');focoTit(true);},
+ acima:()=>{const s=noSel();if(!s){meAviso('Clique antes num nó.','aviso');return}opME(()=>{const p=pai(ME.m,s.id);const n=addNo(null,'Novo nível');
+  if(p){const pn=ME.m.nos.find(x=>x.id===p);Object.assign(n,estiloFilho(pn));const e=ME.m.lig.find(x=>x.de===p&&x.para===s.id);if(e)e.para=n.id;}
+  ME.m.lig.push({de:n.id,para:s.id,cor:'#5f7a8c',trac:false,rot:[],crot:'#3d5566'});ME.sel=n.id;ME.selE=null;},'Nível intermediário criado acima do nó.');focoTit(true);},
  del:()=>{const s=noSel();if(!s){const e=ligSel();if(e){opME(()=>{ME.m.lig=ME.m.lig.filter(x=>x!==e);ME.selE=null},'Ligação excluída.')}return}
   if(ME.m.nos.length<2){meAviso('O mapa precisa de pelo menos um nó.','aviso');return}
-  opME(()=>{const p=pai(ME.m,s.id);const fs=ME.m.lig.filter(e=>e.de===s.id);ME.m.lig=ME.m.lig.filter(e=>e.de!==s.id&&e.para!==s.id);
-   if(p)fs.forEach(e=>{if(!ME.m.lig.some(x=>x.de===p&&x.para===e.para))ME.m.lig.push(Object.assign({},e,{de:p}))});ME.m.nos=ME.m.nos.filter(n=>n!==s);ME.sel=p||null;},'Nó excluído; os ramos dele passaram para o nó de cima.');},
+  opME(()=>{const p=pai(ME.m,s.id);const fs=ME.m.lig.filter(e=>e.de===s.id);const pos=ME.m.lig.findIndex(e=>e.de===p&&e.para===s.id);
+   const sobem=p?fs.filter(e=>e.para!==p&&!ME.m.lig.some(x=>x.de===p&&x.para===e.para)).map(e=>Object.assign({},e,{de:p})):[];
+   const resto=ME.m.lig.filter(e=>e.de!==s.id&&e.para!==s.id);const ant=pos>=0?ME.m.lig.slice(0,pos).filter(e=>resto.includes(e)).length:resto.length;
+   resto.splice(ant,0,...sobem);ME.m.lig=resto;ME.m.nos=ME.m.nos.filter(n=>n!==s);ME.sel=p||null;ME.selE=null;},'Nó excluído; os ramos dele passaram para o nó de cima.');},
  delramo:()=>{const s=noSel();if(!s)return;const d=desc(ME.m,s.id);if(d.size+1>=ME.m.nos.length){meAviso('Não dá para excluir o mapa inteiro por aqui: para isso, use Excluir na barra de edição.','aviso');return}
   opME(()=>{const fora=new Set([s.id,...d]);const p=pai(ME.m,s.id);ME.m.nos=ME.m.nos.filter(n=>!fora.has(n.id));ME.m.lig=ME.m.lig.filter(e=>!fora.has(e.de)&&!fora.has(e.para));ME.sel=p||null;},'Ramo excluído ('+(d.size+1)+' nó'+(d.size?'s':'')+').');},
  rec:()=>{const s=noSel();if(!s)return;if(!filhos(ME.m,s.id).length){meAviso('Este nó não tem ramos para recolher.','aviso');return}
@@ -16892,7 +16917,7 @@ function cliqueNo(id){if(ME.modo==='ligar'){const de=ME.sel;ME.modo=null;if(id==
  if(ME.modo==='mover'){const s=ME.sel;ME.modo=null;if(id===s||desc(ME.m,s).has(id)){meAviso('Não dá para pôr o nó abaixo dele mesmo. Operação cancelada.','aviso');botoesME();return}
   opME(()=>{const e=ME.m.lig.find(x=>x.para===s);if(e){e.de=id}else ME.m.lig.push({de:id,para:s,cor:'#5f7a8c',trac:false,rot:[],crot:'#3d5566'});
    const vis=new Set();ME.m.lig=ME.m.lig.filter(x=>{const k=x.de+'>'+x.para;if(vis.has(k))return false;vis.add(k);return true});const p=ME.m.nos.find(n=>n.id===id);if(p)p.rec=false;},'Ramo movido.');return}
- ME.sel=id;ME.selE=null;marcaSelME();}
+ ME.sel=id;ME.selE=null;ME.digitando=false;marcaSelME();}
 tela.addEventListener('click',e=>{const g=e.target.closest('g.node');if(g){cliqueNo(g.dataset.no);return}
  const ed=e.target.closest('g.edge');if(ed&&!ME.modo){ME.sel=null;ME.selE={de:ed.dataset.de,para:ed.dataset.para};marcaSelME();return}
  if(!ME.modo&&!tela.dataset.arrastou){ME.sel=null;ME.selE=null;marcaSelME();}});
@@ -16903,23 +16928,27 @@ window.addEventListener('pointermove',e=>{if(!pan)return;const dx=e.clientX-pan.
 window.addEventListener('pointerup',()=>{if(pan){pan=null;tela.classList.remove('pan');setTimeout(()=>delete tela.dataset.arrastou,0)}});
 tela.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();ME.zoom=Math.max(0.3,Math.min(2.5,ME.zoom*(e.deltaY<0?1.1:1/1.1)));aplicaZoom();},{passive:false});
 /* painel lateral */
-function linhas(v){return String(v||'').split('\n').map(x=>x.replace(/\s+$/,'')).filter((x,i,a)=>x||i<a.length-1);}
-function painel(){const n=noSel(),e=ligSel();$('me-pno').hidden=!n;$('me-plig').hidden=!e;$('me-pmapa').hidden=!!(n||e);
- if(n){$('me-tit').value=n.tit.join('\n');$('me-txt').value=n.txt.join('\n');$('me-base').value=n.base.join('\n');
-  $('me-fundo').value=hex(n.fundo)||'#ffffff';$('me-borda').value=hex(n.borda)||'#2b4f6f';$('me-ctit').value=hex(n.ctit)||'#1b2a38';$('me-ctxt').value=hex(n.ctxt)||'#3d5566';$('me-forma').value=n.forma||'rbox';
+/* o texto fica como foi digitado (espaços e linhas novas inclusive); linhas em branco só são ignoradas no desenho */
+function linhas(v){return String(v==null?'':v).replace(/\r/g,'').split('\n');}
+/* forca=false (redesenho durante a digitação): o campo em que se está digitando não é reescrito, para não perder espaço, linha nova nem a posição do cursor */
+function pv(id,v,forca){const el=$(id);if(!forca&&document.activeElement===el)return;if(el.type==='checkbox')el.checked=!!v;else el.value=v;}
+function painel(forca){if(forca===undefined)forca=true;const n=noSel(),e=ligSel();$('me-pno').hidden=!n;$('me-plig').hidden=!e;$('me-pmapa').hidden=!!(n||e);
+ if(n){pv('me-tit',n.tit.join('\n'),forca);pv('me-txt',n.txt.join('\n'),forca);pv('me-base',n.base.join('\n'),forca);pv('me-ntit',n.ntit,forca);pv('me-ntxt',n.ntxt,forca);
+  pv('me-fundo',hex(n.fundo)||'#ffffff',forca);pv('me-borda',hex(n.borda)||'#2b4f6f',forca);pv('me-ctit',hex(n.ctit)||'#1b2a38',forca);pv('me-ctxt',hex(n.ctxt)||'#3d5566',forca);pv('me-forma',n.forma||'rbox',forca);
   $('me-estilos').querySelectorAll('button').forEach((b,i)=>{const s=ESTILOS[i];b.classList.toggle('on',hex(s.fundo)===hex(n.fundo)&&hex(s.borda)===hex(n.borda))});
   const fs=filhos(ME.m,n.id).length;$('me-rec').textContent=n.rec?'⊕ Expandir ramo':'⊖ Recolher ramo';$('me-rec-b').querySelector('span').textContent=n.rec?'Expandir':'Recolher';$('me-rec-b').querySelector('i').textContent=n.rec?'⊕':'⊖';$('me-rec').disabled=!fs;$('me-delramo').disabled=!fs;}
- if(e){$('me-erot').value=(e.rot||[]).join(' ');$('me-etrac').checked=!!e.trac;$('me-elado').checked=!!e.lado;$('me-ecor').value=hex(e.cor)||'#5f7a8c';
+ if(e){pv('me-erot',(e.rot||[]).join(' '),forca);pv('me-etrac',e.trac,forca);pv('me-elado',e.lado,forca);pv('me-ecor',hex(e.cor)||'#5f7a8c',forca);
   $('me-esetas').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',hex(SETAS[i].cor)===hex(e.cor)));}
- $('me-dir').value=ME.m.dir;$('me-esp').value=ME.m.esp||'normal';}
+ pv('me-dir',ME.m.dir,forca);pv('me-esp',ME.m.esp||'normal',forca);}
 function focoTit(sel){setTimeout(()=>{const t=$('me-tit');if(!t||!noSel())return;t.focus();if(sel)t.select();else{t.setSelectionRange(t.value.length,t.value.length)}},60);}
 function campo(id,fn){const el=$(id);el.addEventListener('focus',()=>{ME.digitando=false});
- el.addEventListener('input',()=>{const alvo=el.closest('#me-plig')?ligSel():noSel();if(!alvo&&!el.closest('#me-pmapa'))return;if(!ME.digitando){ME.digitando=true;guarda()}fn(alvo,el);ME.sujo=true;redesenha();});}
+ el.addEventListener('input',()=>{const alvo=el.closest('#me-plig')?ligSel():noSel();if(!alvo&&!el.closest('#me-pmapa'))return;if(!ME.digitando){ME.digitando=true;guarda()}fn(alvo,el);ME.sujo=true;ME.daDigitacao=true;redesenha();});}
 campo('me-tit',(n,el)=>{n.tit=linhas(el.value)});campo('me-txt',(n,el)=>{n.txt=linhas(el.value)});campo('me-base',(n,el)=>{n.base=linhas(el.value)});
 campo('me-fundo',(n,el)=>{n.fundo=el.value;/* letra legível sobre o fundo escolhido */
  const esc=lum(n.fundo)<0.42;if(esc&&lum(n.ctit)<0.55){n.ctit='#ffffff';n.ctxt='#e6eef5';n.cbase='#bfe3e5';$('me-ctit').value=n.ctit;$('me-ctxt').value=n.ctxt}
  else if(!esc&&lum(n.ctit)>0.7){n.ctit='#1b2a38';n.ctxt='#3d5566';n.cbase='#2e6f73';$('me-ctit').value=n.ctit;$('me-ctxt').value=n.ctxt}});campo('me-borda',(n,el)=>{n.borda=el.value});campo('me-ctit',(n,el)=>{n.ctit=el.value});campo('me-ctxt',(n,el)=>{n.ctxt=el.value;n.cbase=n.cbase||el.value});
-campo('me-erot',(e,el)=>{e.rot=el.value.trim()?[el.value.trim()]:[]});campo('me-ecor',(e,el)=>{e.cor=el.value});
+campo('me-erot',(e,el)=>{e.rot=el.value.trim()?[el.value]:[]});campo('me-ecor',(e,el)=>{e.cor=el.value});
+['ntit','ntxt'].forEach(k=>$('me-'+k).addEventListener('change',()=>{const n=noSel();if(!n)return;const v=$('me-'+k).checked;opME(()=>{n[k]=v})}));
 $('me-forma').addEventListener('change',()=>{const n=noSel();if(!n)return;opME(()=>{n.forma=$('me-forma').value})});
 $('me-etrac').addEventListener('change',()=>{const e=ligSel();if(!e)return;opME(()=>{e.trac=$('me-etrac').checked})});
 $('me-elado').addEventListener('change',()=>{const e=ligSel();if(!e)return;opME(()=>{e.lado=$('me-elado').checked})});
@@ -16934,8 +16963,8 @@ document.querySelectorAll('#mapa-ed [data-me]').forEach(b=>b.addEventListener('c
 function botoesME(){const n=!!noSel();document.querySelectorAll('#mapa-ed [data-me]').forEach(b=>{const a=b.dataset.me;if(['filho','irmao','acima','ligar','mover','antes','depois','rec','delramo'].includes(a))b.disabled=!n;
   if(a==='del')b.disabled=!n&&!ligSel();b.classList.toggle('on',(a==='ligar'&&ME.modo==='ligar')||(a==='mover'&&ME.modo==='mover'))});
  $('me-undo').disabled=!ME.hist.length;$('me-redo').disabled=!ME.fut.length;$('me-orig').disabled=!(ME.art&&(MAPAS[ME.art.id]||ME.sujo)&&!ME.art.dataset.add);}
-$('me-undo').onclick=()=>{if(!ME.hist.length)return;ME.fut.push(JSON.stringify(ME.m));ME.m=JSON.parse(ME.hist.pop());ME.sujo=true;if(ME.sel&&!noSel())ME.sel=null;if(ME.selE&&!ligSel())ME.selE=null;meAviso('Desfeito.','ok');redesenha(true);};
-$('me-redo').onclick=()=>{if(!ME.fut.length)return;ME.hist.push(JSON.stringify(ME.m));ME.m=JSON.parse(ME.fut.pop());ME.sujo=true;if(ME.sel&&!noSel())ME.sel=null;meAviso('Refeito.','ok');redesenha(true);};
+$('me-undo').onclick=()=>{if(!ME.hist.length)return;ME.fut.push(JSON.stringify(ME.m));ME.m=JSON.parse(ME.hist.pop());ME.sujo=true;ME.daDigitacao=false;ME.digitando=false;if(ME.sel&&!noSel())ME.sel=null;if(ME.selE&&!ligSel())ME.selE=null;meAviso('Desfeito.','ok');redesenha(true);};
+$('me-redo').onclick=()=>{if(!ME.fut.length)return;ME.hist.push(JSON.stringify(ME.m));ME.m=JSON.parse(ME.fut.pop());ME.sujo=true;ME.daDigitacao=false;ME.digitando=false;if(ME.sel&&!noSel())ME.sel=null;meAviso('Refeito.','ok');redesenha(true);};
 $('me-zmenos').onclick=()=>{ME.zoom=Math.max(0.3,ME.zoom/1.15);aplicaZoom()};$('me-zmais').onclick=()=>{ME.zoom=Math.min(2.5,ME.zoom*1.15);aplicaZoom()};$('me-zfit').onclick=ajusta;
 document.addEventListener('keydown',e=>{if(!MEo.classList.contains('on'))return;e.stopPropagation();const campoTexto=e.target.closest&&e.target.closest('input,textarea,select');
  if(e.key==='Escape'){e.preventDefault();if(ME.modo){ME.modo=null;meAviso('Cancelado.');botoesME();return}if(campoTexto){e.target.blur();return}if(ME.sel||ME.selE){ME.sel=null;ME.selE=null;marcaSelME();return}fechaME();return}
@@ -16957,7 +16986,7 @@ async function abreMapa(art){if(!art)return;ME.art=art;const r=MAPAS[art.id];let
  meAviso('Clique num nó para editar. Tab cria um ramo abaixo, Enter um ramo ao lado, Delete exclui, espaço recolhe ou expande. Arraste o fundo para navegar; Ctrl + roda do mouse muda o zoom.');painel();botoesME();}
 MEo.addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
 document.addEventListener('keyup',e=>{if(MEo.classList.contains('on')&&e.key===' '&&e.target.closest&&e.target.closest('button'))e.preventDefault()},true);
-function fechaME(forcar){if(!forcar&&ME.sujo&&!confirm('Sair sem salvar as mudanças deste mapa?'))return;MEo.classList.remove('on');document.documentElement.classList.remove('me-aberto');ME.art=null;ME.m=null;ME.svg=null;tela.replaceChildren();}
+function fechaME(forcar){if(!forcar&&ME.sujo&&!confirm('Sair sem salvar as mudanças deste mapa?'))return;clearTimeout(rdT);MEo.classList.remove('on');document.documentElement.classList.remove('me-aberto');ME.art=null;ME.m=null;ME.svg=null;tela.replaceChildren();}
 $('me-no').onclick=()=>fechaME();
 $('me-ok').onclick=async()=>{const art=ME.art;if(!art)return;if(!ME.sujo&&!MAPAS[art.id]){fechaME(true);return}
  let svg;try{svg=await gera(ME.m,tituloMapa(art))}catch(e){meAviso('Não foi possível salvar: '+e.message,'erro');return}
