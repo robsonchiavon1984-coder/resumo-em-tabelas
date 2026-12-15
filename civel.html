@@ -305,6 +305,7 @@ body.editing article.rmv{opacity:.5}body.editing article.rmv .ttl h3{text-decora
 /* ferramentas do índice em duas colunas, cada rótulo numa linha só */
 #side .tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #side .tools button{white-space:nowrap;padding:7px 6px}
+body.editing #sc-cfg{z-index:61}
 
 /* ===================== visual em vidro (liquid glass) ===================== */
 :root{--gl-bg:rgba(255,255,255,.62);--gl-bg2:rgba(255,255,255,.80);--gl-brd:rgba(255,255,255,.72);--gl-linha:rgba(31,58,95,.12);
@@ -636,6 +637,45 @@ html.cp-aberto,html.cp-aberto body{overflow:hidden}
 #cfgpg .cp-rod:not(:has(a)){display:none}
 @media (max-width:620px){#cfgpg .cp-acoes{grid-template-columns:repeat(2,1fr)}#cfgpg{padding:8px}}
 @media print{#cfgpg{display:none!important}}
+
+/* índice recolhido no computador: o ⚙ fica logo abaixo do botão de abrir o índice */
+#sc-cfg{display:none}
+@media (min-width:981px){body.sidecol #sc-cfg{display:flex;align-items:center;justify-content:center;position:fixed;top:61px;left:14px;z-index:25;width:36px;height:36px;border-radius:50%;
+ background:var(--gl-bg2,rgba(255,255,255,.7));color:var(--navy,#1d3557);border:1px solid var(--gl-brd,rgba(255,255,255,.5));font-size:16px;cursor:pointer;
+ -webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);box-shadow:var(--gl-sh),var(--gl-hi)}
+ [data-theme=dark] body.sidecol #sc-cfg{color:#dbe6f0}
+ body.sidecol:has(#bk-info.alerta) #sc-cfg::after{content:'';position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:#d9822b}}
+@media print{#sc-cfg{display:none!important}}
+
+/* ===== cor de cada disciplina: --dc no item (pelo volume), --dcs na disciplina escolhida ===== */
+.tbl .ttl{background:linear-gradient(135deg,color-mix(in srgb,var(--dc,#2e6f73) 82%,#000) 0%,var(--dc,#2e6f73) 55%,color-mix(in srgb,var(--dc,#2e6f73) 78%,#fff) 100%)}
+.tbl.quadro .ttl{background:linear-gradient(135deg,color-mix(in srgb,var(--dc,#2e6f73) 45%,#0f2038) 0%,color-mix(in srgb,var(--dc,#2e6f73) 62%,#1d375b) 100%)}
+.tbl.dosi .ttl{background:linear-gradient(135deg,color-mix(in srgb,var(--dc,#2e6f73) 40%,#5a3a1d) 0%,color-mix(in srgb,var(--dc,#2e6f73) 50%,#9c6d43) 100%)}
+[data-theme=dark] .tbl .ttl{background:linear-gradient(135deg,color-mix(in srgb,var(--dc,#2e6f73) 62%,#000) 0%,color-mix(in srgb,var(--dc,#2e6f73) 84%,#000) 100%)}
+[data-theme=dark] .tbl.quadro .ttl{background:linear-gradient(135deg,color-mix(in srgb,var(--dc,#2e6f73) 40%,#0f1d30) 0%,color-mix(in srgb,var(--dc,#2e6f73) 55%,#1a2f4d) 100%)}
+[data-theme=dark] .tbl.dosi .ttl{background:linear-gradient(135deg,color-mix(in srgb,var(--dc,#2e6f73) 35%,#3d2814) 0%,color-mix(in srgb,var(--dc,#2e6f73) 45%,#6e4a2b) 100%)}
+.capa,.chapter{background:linear-gradient(135deg,color-mix(in srgb,var(--dc,#2e5c8a) 45%,#0d1b2e),color-mix(in srgb,var(--dc,#2e5c8a) 68%,#1d3557) 60%,color-mix(in srgb,var(--dc,#2e5c8a) 82%,#3a6a8a))}
+.voltit{background:linear-gradient(135deg,color-mix(in srgb,var(--dc,#2e5c8a) 30%,#0a1626),color-mix(in srgb,var(--dc,#2e5c8a) 52%,#14263f) 60%,color-mix(in srgb,var(--dc,#2e5c8a) 66%,#1d3a52))}
+main>[data-dv] td.lbl{background:color-mix(in srgb,var(--dc,#2e6f73) 8%,var(--lbl))}
+main>[data-dv] th{background:color-mix(in srgb,var(--dc,#2e6f73) 13%,var(--hdr))}
+main>[data-dv] .dosi td.lbl,main>.dosi[data-dv] td.lbl{background:#fbf3e8}
+[data-theme=dark] main>[data-dv] td.lbl{background:color-mix(in srgb,var(--dc,#2e6f73) 16%,var(--lbl))}
+[data-theme=dark] main>[data-dv] th{background:color-mix(in srgb,var(--dc,#2e6f73) 24%,var(--hdr))}
+[data-theme=dark] main>.dosi[data-dv] td.lbl{background:#2e261d}
+.tbl{border-top:3px solid color-mix(in srgb,var(--dc,#2e6f73) 70%,transparent)}
+/* índice: faixa da cor da disciplina em cada volume e no item atual */
+#side details.vol>summary{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--dc,#5fa3a8) 55%,#fff)}
+#side details.vol a.chlink::before{background:color-mix(in srgb,var(--dc,#5fa3a8) 55%,#fff)}
+#side details.vol a.active{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--dc,#5fa3a8) 45%,#fff),inset 0 1px 0 rgba(255,255,255,.18)}
+#side{background:linear-gradient(165deg,color-mix(in srgb,var(--dcs,#1e385c) 34%,rgba(26,48,80,.9)),rgba(13,28,50,.9))}
+[data-theme=dark] #side{background:linear-gradient(165deg,color-mix(in srgb,var(--dcs,#16202b) 26%,rgba(20,28,38,.9)),rgba(10,15,21,.9))}
+.sd-top{box-shadow:inset 0 3px 0 color-mix(in srgb,var(--dcs,transparent) 80%,#fff)}
+html:not([style*="--dcs"]) .sd-top{box-shadow:none}
+#topbar{background:linear-gradient(165deg,color-mix(in srgb,var(--dcs,#1e385c) 34%,rgba(26,48,80,.92)),rgba(13,28,50,.92))}
+/* página inicial e configurações */
+.serie.grupo li a{box-shadow:inset 4px 0 0 var(--dc,transparent)}
+#rtcfg .rc-cor{width:34px;height:30px;padding:0 2px;border:1px solid #cfd8df;border-radius:8px;background:transparent;cursor:pointer;flex:0 0 auto}
+@media print{.tbl{border-top-color:#cfd8df}}
 </style></head>
 <body><script>(function(){try{var L=localStorage;if(L.getItem('civ-all-migr-ae'))return;
 var mv=function(k){return k.replace(/^v(\d+)-/,function(x,n){return 'v'+(77+ +n)+'-'}).replace(/^vol(\d+)$/,function(x,n){return 'vol'+(77+ +n)})};
@@ -21682,13 +21722,21 @@ const BASE=[
  ['civel','dh','Direitos Humanos',4,'publico'],
  ['crimes','geral','Direito Penal — Parte Geral',2,'penal'],['crimes','especie','Direito Penal — crimes em espécie',8,'penal'],['crimes','processo','Processo Penal (ritos e teoria)',3,'penal'],
  ['crimes','execucao','Concurso de crimes e Execução Penal',1,'penal'],['crimes','juris','Jurisprudência penal 2025–2026',1,'penal']];
+/* cor de cada disciplina (texto branco legível sobre todas) */
+const COR={civil:'#2e6f73',legcivil:'#2e6b58',processocivil:'#2e5c8a',empresarial:'#76472c',consumidor:'#8a6418',eca:'#8d3560',
+ constitucional:'#22407a',administrativo:'#5e4587',tributario:'#4c6b2e',financeiro:'#2d5f76',economico:'#6f6029',ambiental:'#276841',
+ eleitoral:'#6b3a79',previdenciario:'#8a4a2e',internacional:'#3f4683',dh:'#853241',
+ geral:'#6d2338',especie:'#9b2c2c',processo:'#8f4a24',execucao:'#663d66',juris:'#57493d'};
+const CORX=['#3d7a8c','#7a3d8c','#8c6a3d','#3d8c5a','#8c3d4f','#4f5a8c','#6a8c3d','#8c4f3d'];
 const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 function ld(s){let c={};try{c=JSON.parse(LS&&LS.getItem(SER[s].pfx+'-disciplinas')||'{}')||{}}catch(e){c={}}
- if(typeof c!=='object'||Array.isArray(c))c={};c.g=c.g&&typeof c.g==='object'?c.g:{};c.o=c.o&&typeof c.o==='object'?c.o:{};c.x=Array.isArray(c.x)?c.x.filter(d=>d&&d.k&&d.v):[];c.p=+c.p||901;return c;}
+ if(typeof c!=='object'||Array.isArray(c))c={};c.g=c.g&&typeof c.g==='object'?c.g:{};c.o=c.o&&typeof c.o==='object'?c.o:{};c.x=Array.isArray(c.x)?c.x.filter(d=>d&&d.k&&d.v):[];c.p=+c.p||901;c.cor=c.cor&&typeof c.cor==='object'?c.cor:{};return c;}
+function corPadrao(s,k){if(COR[k])return COR[k];const n=parseInt(String(k).replace(/\D/g,''),10)||0;return CORX[(n+(s==='crimes'?3:0))%CORX.length];}
+function cor(k,s){s=s||SERIE_ATUAL;if(!s)return COR[k]||CORX[0];const c=ld(s);return /^#[0-9a-f]{6}$/i.test(c.cor[k]||'')?c.cor[k]:corPadrao(s,k);}
 function sv(s,c){try{LS.setItem(SER[s].pfx+'-disciplinas',JSON.stringify(c));return true}catch(e){return false}}
 function todas(){const out=[],cf={civel:ld('civel'),crimes:ld('crimes')};
- BASE.forEach((b,i)=>{const c=cf[b[0]];out.push({serie:b[0],k:b[1],l:b[2],n:b[3],g:c.g[b[1]]||b[4],o:(b[1] in c.o)?+c.o[b[1]]:i*10,nova:false})});
- ['civel','crimes'].forEach(s=>cf[s].x.forEach((d,j)=>out.push({serie:s,k:d.k,l:d.l,n:1,g:cf[s].g[d.k]||d.g||(s==='crimes'?'penal':'privado'),o:(d.k in cf[s].o)?+cf[s].o[d.k]:5000+(s==='crimes'?1000:0)+j*10,nova:true,v:d.v})));
+ BASE.forEach((b,i)=>{const c=cf[b[0]];out.push({serie:b[0],k:b[1],l:b[2],n:b[3],g:c.g[b[1]]||b[4],o:(b[1] in c.o)?+c.o[b[1]]:i*10,nova:false,cor:cor(b[1],b[0])})});
+ ['civel','crimes'].forEach(s=>cf[s].x.forEach((d,j)=>out.push({serie:s,k:d.k,l:d.l,n:1,g:cf[s].g[d.k]||d.g||(s==='crimes'?'penal':'privado'),o:(d.k in cf[s].o)?+cf[s].o[d.k]:5000+(s==='crimes'?1000:0)+j*10,nova:true,v:d.v,cor:cor(d.k,s)})));
  return out;}
 function porGrupo(){const t=todas();return GR.map(([g,nome])=>({g,nome,itens:t.filter(d=>d.g===g).sort((a,b)=>a.o-b.o)}));}
 const unico=()=>!!document.getElementById('pk-civel');
@@ -21697,7 +21745,7 @@ function vols(d){return d.nova?'criada por você':(d.n+(d.n>1?' volumes':' volum
 /* ---------- página inicial ---------- */
 function home(){const box=document.getElementById('grupos');if(!box)return;
  box.innerHTML=porGrupo().map(gr=>'<section class="serie grupo" data-g="'+gr.g+'"><h2>'+gr.nome+'</h2><p>'+gr.itens.length+(gr.itens.length===1?' disciplina':' disciplinas')+'</p><ul>'+
-  (gr.itens.length?gr.itens.map(d=>'<li'+(d.nova?' class="nova"':'')+'><a href="'+esc(link(d))+'">'+esc(d.l)+'<span>'+vols(d)+'</span></a></li>').join(''):'<li class="vazio">Nenhuma disciplina neste grupo. Mova uma em ⚙ Configurações ou crie uma nova.</li>')+'</ul></section>').join('');
+  (gr.itens.length?gr.itens.map(d=>'<li'+(d.nova?' class="nova"':'')+' style="--dc:'+d.cor+'"><a href="'+esc(link(d))+'">'+esc(d.l)+'<span>'+vols(d)+'</span></a></li>').join(''):'<li class="vazio">Nenhuma disciplina neste grupo. Mova uma em ⚙ Configurações ou crie uma nova.</li>')+'</ul></section>').join('');
  const b=document.getElementById('rt-cfg');if(b)b.onclick=()=>dialogo();}
 /* ---------- janela de configurações ---------- */
 let SERIE_ATUAL=null,MUDOU=false,ultimaDISC=null;
@@ -21706,13 +21754,13 @@ function dialogo(){let o=document.getElementById('rtcfg');
  if(!o){o=document.createElement('div');o.id='rtcfg';o.innerHTML='<div class="rc-box" role="dialog" aria-modal="true" aria-label="Configurações"><div class="rc-top"><h3>⚙ Configurações</h3><button type="button" class="rc-x" title="Fechar (Esc)">×</button></div>'+
   '<div class="rc-corpo"><section><h4>Nova disciplina</h4><div class="rc-nova"><input id="rc-nome" type="text" maxlength="80" placeholder="Nome (ex.: Direito Agrário)">'+grupoSel('publico','id="rc-grupo"')+'<button type="button" id="rc-criar" class="rc-pri">Criar</button></div>'+
   '<p class="rc-dica">A disciplina nova abre com uma tabela inicial em branco (Tema e Explicação). Para preencher, entre em ✎ editar; para acrescentar tabelas e mapas, use Inserir › Tabela nova ou Mapa mental novo. As do grupo Direito Penal ficam na série Crimes em Espécie; as demais, na série Cível em Espécie.</p></section>'+
-  '<section><h4>Grupos e ordem das disciplinas</h4><div id="rc-lista"></div><button type="button" id="rc-padrao" class="rc-sec">Restaurar os grupos e a ordem originais</button></section></div>'+
+  '<section><h4>Grupos, ordem e cor das disciplinas</h4><div id="rc-lista"></div><button type="button" id="rc-padrao" class="rc-sec">Restaurar grupos, ordem e cores originais</button></section></div>'+
   '<div class="rc-rod"><span id="rc-st"></span><button type="button" class="rc-pri rc-ok">Concluir</button></div></div>';
   document.body.appendChild(o);
   o.addEventListener('mousedown',e=>{if(e.target===o)fecha()});o.querySelector('.rc-x').onclick=fecha;o.querySelector('.rc-ok').onclick=fecha;
   o.querySelector('#rc-criar').onclick=cria;o.querySelector('#rc-nome').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();cria()}});
-  o.querySelector('#rc-padrao').onclick=()=>{if(!confirm('Voltar os grupos e a ordem das disciplinas ao original? As disciplinas criadas por você continuam.'))return;
-   ['civel','crimes'].forEach(s=>{const c=ld(s);c.g={};c.o={};sv(s,c)});MUDOU=true;lista();home();st('Grupos e ordem originais restaurados.')};
+  o.querySelector('#rc-padrao').onclick=()=>{if(!confirm('Voltar os grupos, a ordem e as cores das disciplinas ao original? As disciplinas criadas por você continuam.'))return;
+   ['civel','crimes'].forEach(s=>{const c=ld(s);c.g={};c.o={};c.cor={};sv(s,c)});MUDOU=true;lista();home();if(window.__RTCORES)window.__RTCORES();st('Grupos, ordem e cores originais restaurados.')};
   o.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();fecha()}});
   o.querySelector('#rc-lista').addEventListener('change',muda);o.querySelector('#rc-lista').addEventListener('click',clica);}
  o.classList.add('on');document.documentElement.classList.add('rc-aberto');MUDOU=false;lista();st('');setTimeout(()=>{const n=o.querySelector('#rc-nome');if(n)n.focus()},50);}
@@ -21720,12 +21768,13 @@ function st(t,tipo){const s=document.getElementById('rc-st');if(s){s.textContent
 function lista(){const box=document.getElementById('rc-lista');if(!box)return;
  box.innerHTML=porGrupo().map(gr=>'<div class="rc-grp"><h5>'+gr.nome+'</h5>'+(gr.itens.length?gr.itens.map((d,i)=>'<div class="rc-item'+(d.nova?' nova':'')+'" data-s="'+d.serie+'" data-k="'+esc(d.k)+'">'+
   (d.nova?'<input class="rc-ren" type="text" maxlength="80" value="'+esc(d.l)+'" title="Nome da disciplina (clique para mudar)">':'<span class="rc-n">'+esc(d.l)+'</span>')+
-  '<small>'+(d.serie==='crimes'?'Crimes':'Cível')+'</small>'+grupoSel(d.g,'class="rc-g" title="Grupo"')+
+  '<input type="color" class="rc-cor" value="'+d.cor+'" title="Cor da disciplina">'+'<small>'+(d.serie==='crimes'?'Crimes':'Cível')+'</small>'+grupoSel(d.g,'class="rc-g" title="Grupo"')+
   '<button type="button" class="rc-up" title="Subir"'+(i===0?' disabled':'')+'>↑</button><button type="button" class="rc-dn" title="Descer"'+(i===gr.itens.length-1?' disabled':'')+'>↓</button>'+
   (d.nova?'<button type="button" class="rc-del" title="Excluir a disciplina e o que foi feito nela">Excluir</button>':'')+'</div>').join(''):'<p class="rc-vazio">Nenhuma disciplina.</p>')+'</div>').join('');}
 function acha(el){const it=el.closest('.rc-item');return it?{s:it.dataset.s,k:it.dataset.k,it}:null;}
 function grava(d,campo,val){const c=ld(d.serie);if(campo==='g'){c.g[d.k]=val;const x=c.x.find(y=>y.k===d.k);if(x)x.g=val}else if(campo==='o')c.o[d.k]=val;sv(d.serie,c);}
 function muda(e){const a=acha(e.target);if(!a)return;const d=todas().find(x=>x.serie===a.s&&x.k===a.k);if(!d)return;
+ if(e.target.classList.contains('rc-cor')){const c=ld(a.s);c.cor[a.k]=e.target.value;sv(a.s,c);MUDOU=true;home();if(window.__RTCORES)window.__RTCORES();st('Cor de “'+d.l+'” alterada.','ok');return}
  if(e.target.classList.contains('rc-g')){const g=e.target.value;const max=Math.max(-1,...todas().filter(x=>x.g===g).map(x=>x.o));grava(d,'g',g);grava(d,'o',max+10);MUDOU=true;lista();home();st('“'+d.l+'” agora em '+GR.find(x=>x[0]===g)[1]+'.','ok');}
  else if(e.target.classList.contains('rc-ren')){const nome=e.target.value.trim().replace(/\s+/g,' ');if(!nome){e.target.value=d.l;st('O nome não pode ficar em branco.','aviso');return}
   const c=ld(a.s);const x=c.x.find(y=>y.k===a.k);if(x){x.l=nome;sv(a.s,c)}MUDOU=true;home();st('Nome alterado.','ok');}}
@@ -21745,7 +21794,7 @@ function cria(){const n=document.getElementById('rc-nome'),g=document.getElement
  if(SERIE_ATUAL===s){st('Disciplina criada. Abrindo…','ok');setTimeout(()=>{location.href=location.pathname+'?'+(unico()||new URLSearchParams(location.search).get('s')?'s='+s+'&':'')+'d='+k},400);return}
  if(SERIE_ATUAL){st('Disciplina criada na série '+SER[s].nome+'. Abra-a pela página inicial.','ok');return}
  const lk=document.querySelector('#grupos a[href="'+link({serie:s,k}).replace(/"/g,'\\"')+'"]');st('Disciplina “'+nome+'” criada em '+GR.find(x=>x[0]===g)[1]+'.','ok');if(lk)lk.closest('li').classList.add('recente');}
-function fecha(){const o=document.getElementById('rtcfg');if(!o)return;const ren=o.querySelector('.rc-ren:focus');if(ren)ren.blur();o.classList.remove('on');document.documentElement.classList.remove('rc-aberto');
+function fecha(){const o=document.getElementById('rtcfg');if(!o)return;const rc=o.querySelector('.rc-cor:focus');if(rc)rc.blur();const ren=o.querySelector('.rc-ren:focus');if(ren)ren.blur();o.classList.remove('on');document.documentElement.classList.remove('rc-aberto');
  if(SERIE_ATUAL&&MUDOU)refazSelect();}
 function apagaDados(s,v){const P=SER[s].pfx,SK=P+'-edits';const pre=k=>String(k).startsWith('vol'+v+':')||String(k).startsWith('v'+v+'-');
  const J=(k,d)=>{try{const x=JSON.parse(LS.getItem(k)||d);return x==null?JSON.parse(d):x}catch(e){return JSON.parse(d)}};const W=(k,x)=>{try{LS.setItem(k,JSON.stringify(x))}catch(e){}};
@@ -21780,7 +21829,7 @@ function opcoes(DISC){const t=todas().filter(d=>d.serie===SERIE_ATUAL);const inf
  DISC.filter(d=>!info[d.k]).forEach(d=>{h+=opt(d)});return h;}
 function refazSelect(){const sd=document.getElementById('seldisc');if(!sd||!ultimaDISC)return;const v=sd.value;
  const c=ld(SERIE_ATUAL);ultimaDISC.forEach(d=>{const x=c.x.find(y=>y.k===d.k);if(x)d.l=x.l});sd.innerHTML=opcoes(ultimaDISC);sd.value=v;}
-window.RTD={home,serie,dialogo,todas,GR};
+window.RTD={home,serie,dialogo,todas,GR,cor};
 })();
 RTD.serie('civel');
 </script>
@@ -21800,7 +21849,7 @@ els.forEach(el=>{const host=el.closest('[id]');const hid=host?host.id:'x';cnt[hi
 function rotulo(el,host){const art=el.closest('article');const t=art?art.querySelector('.ttl h3'):null;
  const row=el.closest('tr');const lbl=row&&row.cells[0]&&row.cells[0]!==el?row.cells[0].textContent.trim():'';
  host=host||el.closest('[id]');return (t?t.textContent.trim():(host?host.textContent.trim().slice(0,90):''))+(lbl?' › '+lbl.slice(0,60):'');}
-function clean(el){const c=el.cloneNode(true);c.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));c.normalize();return c.innerHTML;}
+function clean(el){const c=el.cloneNode(true);c.querySelectorAll('mark').forEach(m=>m.replaceWith(...m.childNodes));c.normalize();return c.innerHTML;}
 function syncNote(el){if(!el.matches('.notes li')||typeof FN==='undefined')return;const m=(el.id||'').match(/^fn(\d+)-(\d+)$/);if(!m)return;
  const c=el.cloneNode(true);c.querySelectorAll('a.back').forEach(a=>a.remove());try{FN[m[1]][+m[2]-1]=c.innerHTML.trim()}catch(e){}}
 function apply(){let n=0;els.forEach(el=>{const k=el.dataset.ek;if(k in EDITS){el.innerHTML=EDITS[k];el.classList.add('edited');syncNote(el);n++}});return n}
@@ -21852,7 +21901,7 @@ function buildRow(a){const ref=byKey(a.after);if(!ref)return false;const tr0=ref
  a.spans.forEach((sp,i)=>{const td=document.createElement(i===0&&a.th?'th':'td');if(sp>1)td.colSpan=sp;tr.appendChild(td);reg(td,'add:'+a.id+':'+i)});
  if(a.pos==='before')tr0.before(tr);else tr0.after(tr);return true;}
 function buildTable(a){const ref=byKey(a.after);if(!ref)return false;const art0=ref.closest('article')||ref.closest('section')||ref.closest('header.capa');if(!art0)return false;
- const art=document.createElement('article');art.className='tbl added';art.id='add-'+a.id;art.dataset.add=a.id;
+ const art=document.createElement('article');art.className='tbl added';art.id='add-'+a.id;art.dataset.add=a.id;if(art0.dataset.dv)art.dataset.dv=art0.dataset.dv;
  const ttl=document.createElement('div');ttl.className='ttl';const h=document.createElement('h3');ttl.appendChild(h);art.appendChild(ttl);
  const tb=document.createElement('table');const th=document.createElement('thead');const hr=document.createElement('tr');
  for(let c=0;c<a.cols;c++){const x=document.createElement('th');hr.appendChild(x)}th.appendChild(hr);tb.appendChild(th);
@@ -22395,7 +22444,7 @@ function poeMapa(art,txt){const w=art.querySelector('.dwrap');if(!w)return false
  const atual=w.querySelector(':scope>svg');if(atual&&!atual.hasAttribute('data-ed')&&!ORIGSVG.has(art.id))ORIGSVG.set(art.id,atual);
  if(atual)atual.replaceWith(novo);else w.insertBefore(novo,w.firstChild);return true;}
 function buildMapa(a){const ref=byKey(a.after);if(!ref)return false;const art0=ref.closest('article')||ref.closest('section')||ref.closest('header.capa');if(!art0)return false;
- const art=document.createElement('article');art.className='tbl diag added';art.id='add-'+a.id;art.dataset.add=a.id;
+ const art=document.createElement('article');art.className='tbl diag added';art.id='add-'+a.id;art.dataset.add=a.id;if(art0.dataset.dv)art.dataset.dv=art0.dataset.dv;
  art.innerHTML='<div class="ttl"><h3></h3><button class="zoom" type="button">ampliar</button></div><div class="dwrap"></div>';art0.after(art);
  reg(art.querySelector('.ttl h3'),'add:'+a.id+':t');return true;}
 /* ao carregar: botões e mapas salvos */
@@ -22607,7 +22656,7 @@ fi.onchange=()=>{const f=fi.files[0];if(!f)return;const r=new FileReader();r.onl
 $('ed-html').onclick=()=>{const was=editando();if(was)setMode(false);
  const qi=$('q');if(qi&&qi.value){qi.value='';qi.dispatchEvent(new Event('input'))}
  setTimeout(()=>{const c=document.documentElement.cloneNode(true);
-  c.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));
+  c.querySelectorAll('mark').forEach(m=>m.replaceWith(...m.childNodes));
   c.querySelectorAll('.rmv').forEach(x=>x.remove());
   c.querySelectorAll('[data-ek]').forEach(e=>{e.removeAttribute('data-ek');e.removeAttribute('contenteditable');e.classList.remove('edited','conf','atual');if(!e.className)e.removeAttribute('class')});
   c.querySelectorAll('[data-add]').forEach(e=>{e.removeAttribute('data-add');e.classList.remove('added')});
@@ -22680,7 +22729,7 @@ document.addEventListener('focusout',()=>setTimeout(info,600));
 })();
 </script>
 
-<button id="sidetoggle" title="Recolher ou expandir o índice">⟨</button>
+<button id="sidetoggle" title="Recolher ou expandir o índice">⟨</button><button id="sc-cfg" type="button" title="Configurações">⚙</button>
 <div id="pens" title="Canetas">
  <button id="pentog" title="Canetas: marca-texto e cor da letra">🖍</button>
  <div class="grp">
@@ -23300,7 +23349,7 @@ function disc(k,rolar){const d=DISC.find(x=>x.k===k);const set=d?new Set(d.v.map
  side.querySelectorAll('#navlei li').forEach(el=>el.classList.toggle('dhide',!!fora(el)));
  side.querySelectorAll('#navlei details.lei').forEach(dl=>dl.classList.toggle('dhide',!!set&&!dl.querySelector('li:not(.dhide)')));
  [...document.getElementById('sellei').options].forEach(o=>{if(!o.value)return;const dl=side.querySelector('details.lei[data-lei="'+o.value+'"]');o.hidden=!!(dl&&dl.classList.contains('dhide'))});
- put('-disc',d?k:'');
+ put('-disc',d?k:'');if(window.__RTCOR)window.__RTCOR(d?k:'');
  if(d){const vs=side.querySelectorAll('details.vol:not(.dhide)');if(vs.length===1)vs[0].open=true}
  if(rolar)window.scrollTo({top:0});}
 sd.onchange=()=>disc(sd.value,true);
@@ -23496,7 +23545,7 @@ const cp=document.getElementById('cfgpg');
 if(cp){const abreCP=()=>{document.body.classList.remove('navopen');cp.classList.add('on');document.documentElement.classList.add('cp-aberto');
   setTimeout(()=>{const b=cp.querySelector('.cp-acoes button');if(b)try{b.focus({preventScroll:true})}catch(e){}},40)};
  const fechaCP=()=>{if(!cp.classList.contains('on'))return;cp.classList.remove('on');document.documentElement.classList.remove('cp-aberto')};
- ['sd-cfg','tb-cfg'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',abreCP)});
+ ['sd-cfg','tb-cfg','sc-cfg'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',abreCP)});
  cp.querySelector('.cp-x').addEventListener('click',fechaCP);cp.addEventListener('mousedown',e=>{if(e.target===cp)fechaCP()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cp.classList.contains('on')){e.stopPropagation();fechaCP()}},true);
  ['edit','imprimir','notes','sd-disc'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',fechaCP)});
@@ -23507,6 +23556,13 @@ if(sdn&&window.MutationObserver){let rq=0;new MutationObserver(()=>{if(rq)return
   const a=sdn.querySelector('a.active');if(!a||!a.offsetParent||sdn.matches(':hover'))return;
   const r=a.getBoundingClientRect(),c=sdn.getBoundingClientRect();if(r.top<c.top+8||r.bottom>c.bottom-8)sdn.scrollTop+=r.top-c.top-c.height/3;})})
  .observe(sdn,{subtree:true,attributes:true,attributeFilter:['class']});}
+/* ---------- 7. cor de cada disciplina: cada item da página leva a cor da disciplina do seu volume ---------- */
+(function(){if(!window.RTD||!RTD.cor)return;const est=document.createElement('style');est.id='rt-cores';document.head.appendChild(est);
+ function cores(){let css='';DISC.forEach(d=>{const c=RTD.cor(d.k);if(!c||!/^#[0-9a-f]{6}$/i.test(c))return;
+  css+=d.v.map(v=>'main>[data-dv="'+v+'"],#side details.vol[data-dv="'+v+'"],#side #navlei li[data-dv="'+v+'"]').join(',')+'{--dc:'+c+'}\n';
+  css+='#seldisc option[value="'+d.k+'"]{border-left:6px solid '+c+'}\n'});est.textContent=css;window.__RTCOR(sd.value);}
+ window.__RTCOR=k=>{const c=k?RTD.cor(k):'';if(c)document.documentElement.style.setProperty('--dcs',c);else document.documentElement.style.removeProperty('--dcs')};
+ window.__RTCORES=cores;cores();})();
 /* no celular, tocar fora do índice aberto o fecha */
 document.addEventListener('click',e=>{if(document.body.classList.contains('navopen')&&!e.target.closest('#side,#menu'))document.body.classList.remove('navopen')});
 })();
